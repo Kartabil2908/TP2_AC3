@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+matrix_stride
+gem5/build/
+results/
+resultados/tp2*/
+documentacao/TP2_resultados_reais/

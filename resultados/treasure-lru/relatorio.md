@@ -2,7 +2,8 @@
 
 Revisao: 410cee62d9c429c043ea611325ce00e6c303be2a
 
-Os 10 testes isolados do buffer passaram.
+Os logs registram 10 testes isolados do buffer passando na compilação
+histórica; eles não validam a correção de domínio adicionada posteriormente.
 
 Este relatorio registra uma PoC estatistica no ChampSim. Ela nao e uma
 reproducao da avaliacao do artigo TreasureCache nem uma validacao de seguranca.
@@ -23,7 +24,9 @@ Os dados detalhados e os hashes estao em
 
 ## Interpretacao
 
-O cenario stress validou a integracao com remocoes e consultas ao buffer. O LRU efetivo permaneceu igual.
+O cenario stress histórico exercitou inserções e consultas, mas usou um único
+CPU/domínio e não valida a política corrigida de evicções entre domínios. O LRU
+efetivo permaneceu igual.
 `candidate_hits` sao correspondencias contabilizadas pela instrumentacao; nao
 significam que um acesso foi servido pelo buffer nem que sua latencia foi
 alterada. Zero candidatos no trace base e um resultado possivel; nao comprova
@@ -32,6 +35,9 @@ erro nem protecao contra ataques.
 ## Limitacoes
 
 - PoC estatistica: candidatos nao viram hits efetivos e nao alteram latencia ou DRAM.
+- Os logs e contadores preservados foram gerados antes da correção do filtro
+  entre domínios no código-fonte recuperado; não são resultados da versão
+  corrigida e devem ser tratados somente como evidência histórica.
 - Contadores Treasure incluem warmup e simulacao; estatisticas CPU/LLC sao da fase medida.
 - demand_miss_checks conta consultas LOAD/RFO, incluindo novas tentativas sob pressao de filas.
 - CPU_ID e um dominio simplificado. Um nucleo nao demonstra isolamento entre processos ou resistencia a ataques.

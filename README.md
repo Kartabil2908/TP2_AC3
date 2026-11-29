@@ -7,11 +7,10 @@ do grupo estão separados das evidências experimentais.
 
 ## Contexto e escopo
 
-A proposta inicial descreve uma avaliação no gem5; os artefatos experimentais
-presentes aqui são de uma prova de conceito estatística executada no ChampSim.
-Eles registram uma política LRU e uma variante chamada Treasure-LRU, mas não
-incluem o código-fonte do simulador, as configurações usadas, o trace de entrada
-nem os executáveis. Portanto, os resultados arquivados não são reproduzíveis
+A proposta inicial descreve uma avaliação no gem5; este repositório contém o
+código-fonte de um módulo experimental para ChampSim e um overlay/runner
+experimental para gem5 v24.1.0.3, mas não os simuladores, os traces ou as
+suítes SPEC/PARSEC. Portanto, os resultados arquivados não são reproduzíveis
 somente com este repositório.
 
 O experimento disponível **não valida a eficácia de segurança do TreasureCache**:
@@ -27,9 +26,21 @@ artigos/                       PDFs dos quatro trabalhos de referência
 documentos/                    Proposta, trabalhos e material de apresentação
 resultados/treasure-lru/        Relatório, comparação e manifesto dos resultados
   logs/                         Saídas da compilação, testes e simulações
+treasure_lru/                    Módulo de substituição C++ para ChampSim
+gem5/                            Overlay e runner experimental do TP2
+benchmarks/                      Microbenchmark C matrix/stride
+tests/                           Testes standalone do Treasure Buffer
 ```
 
 - [Artigos e síntese da literatura](<./artigos/README.md>)
+- [Módulo ChampSim e instruções de integração](<./treasure_lru/README.md>)
+- [Overlay e execução experimental no gem5](<./gem5/README.md>)
+- [Instalação automática no WSL](<./gem5/setup_gem5_wsl.sh>)
+- [Template do relatório final](<./documentacao/TP2_RELATORIO_TEMPLATE.md>)
+- [Relatório do que falta e plano de conclusão](<./documentacao/RELATORIO_FALTANTES_E_PLANO_TP2.md>)
+- [Checklist do TP2](<./gem5/TP2_CHECKLIST.md>)
+- [Microbenchmark matrix/stride](<./benchmarks/matrix_stride.c>)
+- [Teste standalone do Treasure Buffer](<./tests/run_treasure_buffer_tests.ps1>)
 - [Proposta do TP2](<./documentos/AC3___TP2.pdf>)
 - [Trabalho prático anterior](<./documentos/Trabalho_Prático_1__Etapa_3___Final_.pdf>)
 - [Artigo do TP1 em português](<./artigos/ArtigoTP1_Português.pdf>)
@@ -48,12 +59,15 @@ resultados/treasure-lru/        Relatório, comparação e manifesto dos resulta
 O cenário base registrou zero inserções no buffer; no cenário de stress foram
 registrados 10.173 inserções e 10.162 `candidate_hits`. Ambos usaram um único
 CPU/domínio. Esses números são evidências de instrumentação, não uma medição de
-proteção contra ataques nem uma estimativa geral do overhead.
+proteção contra ataques nem uma estimativa geral do overhead. Os logs e métricas
+são de uma compilação anterior à revisão do código agora incluído: essa versão
+armazenava também evicções do mesmo domínio. Portanto, esses contadores não
+representam a política corrigida abaixo e não foram reproduzidos.
 
 ## Lacunas para uma avaliação reproduzível
 
-1. Incluir o código alterado e a revisão exata do ChampSim, além das
-   configurações e do script de execução.
+1. Reproduzir a compilação do módulo na revisão exata do ChampSim e arquivar as
+   configurações e o script de execução.
 2. Disponibilizar a origem do trace ou instruções para obtê-lo, documentando
    hashes e parâmetros de aquecimento e simulação.
 3. Executar workloads representativos e cenários concorrentes com domínios de

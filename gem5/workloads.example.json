@@ -1,0 +1,62 @@
+{
+  "gem5_version": "v24.1.0.3",
+  "cpu_type": "O3CPU",
+  "simulation_mode": "SE",
+  "l1i_size": "32KiB",
+  "l1d_size": "64KiB",
+  "l2_size": "2MiB",
+  "l2_assoc": 16,
+  "cacheline_size": 64,
+  "warmup_insts": 100000000,
+  "roi_insts": 500000000,
+  "workloads": [
+    {
+      "suite": "SPEC CPU 2017",
+      "name": "mcf",
+      "profile": "memory-intensive",
+      "executable": "/absolute/path/to/spec2017/mcf",
+      "options": "/absolute/path/to/mcf/input-file",
+      "threads": 1
+    },
+    {
+      "suite": "SPEC CPU 2017",
+      "name": "gcc",
+      "profile": "compute-intensive",
+      "executable": "/absolute/path/to/spec2017/gcc",
+      "options": "-O3 -fsyntax-only input.c",
+      "threads": 1
+    },
+    {
+      "suite": "SPEC CPU 2017",
+      "name": "perlbench",
+      "profile": "compute-intensive",
+      "executable": "/absolute/path/to/spec2017/perlbench",
+      "options": "script.pl",
+      "threads": 1
+    },
+    {
+      "suite": "PARSEC 3.0",
+      "name": "x264",
+      "profile": "multithreaded LLC",
+      "executable": "/absolute/path/to/parsec/x264",
+      "options": "--threads 4",
+      "threads": 4
+    },
+    {
+      "suite": "PARSEC 3.0",
+      "name": "freqmine",
+      "profile": "multithreaded LLC",
+      "executable": "/absolute/path/to/parsec/freqmine",
+      "options": "input.dat 2",
+      "threads": 4
+    },
+    {
+      "suite": "Autoral",
+      "name": "matrix_stride",
+      "profile": "synthetic stress",
+      "executable": "/absolute/path/to/TP2_AC3/benchmarks/matrix_stride",
+      "options": "1024 2048 1 8",
+      "threads": 2
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+import argparse
+import json
+import math
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Dict, Optional
+
+
+BEGIN_STATS = "---------- Begin Simulation Statistics ----------"
+END_STATS = "---------- End Simulation Statistics ----------"
+
+
+def parse_stats(path: Path) -> Dict[str, float]:
+    text = path.read_text(encoding="utf-8", errors="replace")
+    blocks = re.findall(
+        re.escape(BEGIN_STATS) + r"(.*?)" + re.escape(END_STATS),
+        text,
+        flags=re.DOTALL,
+    )
+    if not blocks:
+        raise RuntimeError(f"No complete statistics block found in {path}.")
+
+    values = {}
+    for line in blocks[-1].splitlines():
+        fields = line.split()
+        if len(fields) < 2:
+            continue
+        try:
+            value = float(fields[1])
+        except ValueError:
+            continue
+        if math.isfinite(value):
+            values[fields[0]] = value
+    return values
+
+
+def percent_change(baseline: float, measured: float) -> Optional[float]:
+    if baseline == 0:
+        return None
+    return (measured - baseline) * 100.0 / baseline
+
+
+def extract_measurements(stats: Dict[str, float]) -> Dict[str, float]:
+    required = (
+        "simSeconds",
+        "system.cpu0.ipc",
+        "system.cpu1.ipc",
+        "system.l2.overallAccesses::total",
+        "system.l2.overallMisses::total",
+    )
+    missing = [key for key in required if key not in stats]
+    if missing:
+        raise RuntimeError("Missing gem5 statistics: " + ", ".join(missing))
+
+    accesses = stats["system.l2.overallAccesses::total"]
+    misses = stats["system.l2.overallMisses::total"]
+    if accesses == 0:
+        raise RuntimeError("The L2 access count is zero; miss rate is undefined.")
+    return {
+        "sim_seconds": stats["simSeconds"],
+        "ipc_cpu0": stats["system.cpu0.ipc"],
+        "ipc_cpu1": stats["system.cpu1.ipc"],
+        "ipc_average": (
+            stats["system.cpu0.ipc"] + stats["system.cpu1.ipc"]
+        ) / 2.0,
+        "l2_accesses": accesses,
+        "l2_misses": misses,
+        "l2_miss_rate": misses / accesses,
+    }
+
+
+def run_configuration(
+    gem5_root: Path,
+    gem5_binary: Path,
+    benchmark: Path,
+    output_dir: Path,
+    treasure_lru: bool,
+    args: argparse.Namespace,
+) -> Dict[str, Any]:
+    output_dir.mkdir(parents=True, exist_ok=False)
+    se_config = gem5_root / "configs" / "deprecated" / "example" / "se.py"
+    if not se_config.is_file():
+        raise RuntimeError(f"gem5 SE configuration not found: {se_config}")
+
+    command = [
+        str(gem5_binary),
+        f"--outdir={output_dir}",
+        str(se_config),
+        "--cpu-type=O3CPU",
+        "--num-cpus=2",
+        "--caches",
+        "--l2cache",
+        f"--l2_size={args.l2_size}",
+        f"--l2_assoc={args.l2_assoc}",
+        f"--cacheline_size={args.cacheline_size}",
+        f"--fast-forward={args.warmup_insts}",
+        f"--cmd={benchmark};{benchmark}",
+        (
+            f"--options={args.rows} {args.columns} {args.stride} {args.repeats};"
+            f"{args.rows} {args.columns} {args.interferer_stride} {args.repeats}"
+        ),
+    ]
+    if treasure_lru:
+        command.append("--treasure-lru")
+    if args.maxinsts is not None:
+        command.append(f"--maxinsts={args.maxinsts}")
+
+    completed = subprocess.run(
+        command,
+        cwd=gem5_root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    log_path = output_dir / "run.log"
+    log_contents = (
+        "Command: "
+        + json.dumps(command)
+        + "\n\n"
+        + completed.stdout
+        + completed.stderr
+    )
+    log_path.write_text(
+        log_contents,
+        encoding="utf-8",
+    )
+    if completed.returncode != 0:
+        raise RuntimeError(
+            f"gem5 exited with code {completed.returncode}; see {log_path}."
+        )
+
+    stats = parse_stats(output_dir / "stats.txt")
+    measurements = extract_measurements(stats)
+    if treasure_lru:
+        policy_stats = {
+            "cross_domain_evictions":
+                "system.l2.replacement_policy.crossDomainEvictions",
+            "buffer_insertions":
+                "system.l2.replacement_policy.bufferInsertions",
+            "candidate_hits":
+                "system.l2.replacement_policy.candidateHits",
+            "other_domain_matches":
+                "system.l2.replacement_policy.otherDomainMatches",
+        }
+        missing = [key for key in policy_stats.values() if key not in stats]
+        if missing:
+            raise RuntimeError(
+                "Missing Treasure-LRU statistics: " + ", ".join(missing)
+            )
+        measurements["treasure_lru"] = {
+            name: stats[key] for name, key in policy_stats.items()
+        }
+    return measurements
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Compare LRU with the instrumented Treasure-LRU gem5 overlay "
+            "using two concurrent matrix/stride workloads."
+        )
+    )
+    parser.add_argument("--gem5-root", type=Path, required=True)
+    parser.add_argument("--gem5-bin", type=Path, required=True)
+    parser.add_argument("--benchmark", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--rows", type=int, default=1024)
+    parser.add_argument("--columns", type=int, default=2048)
+    parser.add_argument("--stride", type=int, default=1)
+    parser.add_argument("--interferer-stride", type=int, default=16)
+    parser.add_argument("--repeats", type=int, default=4)
+    parser.add_argument("--warmup-insts", type=int, default=1_000_000)
+    parser.add_argument("--l2-size", default="2MiB")
+    parser.add_argument("--l2-assoc", type=int, default=16)
+    parser.add_argument("--cacheline-size", type=int, default=64)
+    parser.add_argument("--maxinsts", type=int)
+    args = parser.parse_args()
+
+    for name in (
+        "rows",
+        "columns",
+        "stride",
+        "interferer_stride",
+        "repeats",
+        "warmup_insts",
+    ):
+        if getattr(args, name) <= 0:
+            parser.error(f"--{name.replace('_', '-')} must be positive")
+    if args.maxinsts is not None and args.maxinsts <= 0:
+        parser.error("--maxinsts must be positive")
+    if args.maxinsts is not None and args.maxinsts <= args.warmup_insts:
+        parser.error("--maxinsts must exceed --warmup-insts")
+
+    gem5_root = args.gem5_root.resolve()
+    gem5_binary = args.gem5_bin.resolve()
+    benchmark = args.benchmark.resolve()
+    output_dir = args.output_dir.resolve()
+    if not (gem5_root / ".git").exists():
+        parser.error(f"--gem5-root is not a gem5 Git checkout: {gem5_root}")
+    head = subprocess.run(
+        ["git", "-C", str(gem5_root), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    release_commit = subprocess.run(
+        [
+            "git",
+            "-C",
+            str(gem5_root),
+            "rev-parse",
+            "--verify",
+            "refs/tags/v24.1.0.3^{commit}",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    if head != release_commit:
+        parser.error("--gem5-root must be checked out at tag v24.1.0.3")
+    if not gem5_binary.is_file():
+        parser.error(f"gem5 binary not found: {gem5_binary}")
+    if not benchmark.is_file():
+        parser.error(f"benchmark binary not found: {benchmark}")
+    if not (
+        gem5_root
+        / "src"
+        / "mem"
+        / "cache"
+        / "replacement_policies"
+        / "treasure_lru_rp.cc"
+    ).is_file():
+        parser.error(
+            "Treasure-LRU overlay is missing; apply gem5/apply_gem5_overlay.py first."
+        )
+
+    output_dir.mkdir(parents=True, exist_ok=False)
+    lru = run_configuration(
+        gem5_root,
+        gem5_binary,
+        benchmark,
+        output_dir / "lru",
+        False,
+        args,
+    )
+    treasure = run_configuration(
+        gem5_root,
+        gem5_binary,
+        benchmark,
+        output_dir / "treasure_lru",
+        True,
+        args,
+    )
+
+    summary = {
+        "configuration": {
+            "cpu": "O3CPU",
+            "cpu_count": 2,
+            "l1_caches": "private",
+            "shared_l2": {
+                "size": args.l2_size,
+                "associativity": args.l2_assoc,
+                "cacheline_size": args.cacheline_size,
+            },
+            "matrix": {
+                "rows": args.rows,
+                "columns": args.columns,
+                "stride_cpu0": args.stride,
+                "stride_cpu1": args.interferer_stride,
+                "repeats": args.repeats,
+                "warmup_insts": args.warmup_insts,
+                "maxinsts": args.maxinsts,
+            },
+            "warmup_roi": (
+                "gem5 atomic fast-forward; statistics reset before O3CPU "
+                "simulation. The switch is triggered when a CPU reaches "
+                "warmup_insts."
+            ),
+            "policy_limitation": (
+                "candidate_hits are tag matches only; the buffer does not "
+                "serve data or alter latency."
+            ),
+        },
+        "lru": lru,
+        "treasure_lru": treasure,
+        "percent_change_treasure_vs_lru": {
+            metric: percent_change(lru[metric], treasure[metric])
+            for metric in ("sim_seconds", "ipc_average", "l2_misses", "l2_miss_rate")
+        },
+    }
+    summary_path = output_dir / "summary.json"
+    summary_path.write_text(
+        json.dumps(summary, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(summary_path)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        raise SystemExit(1)

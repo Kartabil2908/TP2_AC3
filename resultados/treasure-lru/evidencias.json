@@ -15,7 +15,12 @@
       "treasure_test_configs/lru_stress.json": "d7b595d2c3d99e9741f59451bc86db91ca2d7ffe5a127e3c555a64a7f41cbeca",
       "treasure_test_configs/treasure_stress.json": "c2db0132fa914595824d44f8163725abe20df8b876a3306a37066e0859e21f43"
     },
-    "scope": "statistical PoC; CPU index is a simplified domain ID; counters include warmup"
+    "corrected_source_sha256": {
+      "treasure_lru/treasure_buffer.h": "e0d7180b5147023422e1ae9fcb36975ba9f519dee4cfb2f7bbc888f0996c5c07",
+      "treasure_lru/treasure_lru.cc": "58a3b5b97f5d55bffadf07b455eb4b92d9df05cd277e201fc6d23060521f0aaa",
+      "treasure_lru/treasure_lru.h": "f93add6326539a9dbc1d662bdb7cfa21cdb5b52dbd280d13af5635f7d0669188"
+    },
+    "scope": "historical statistical PoC; CPU index is a simplified domain ID; counters include warmup; runs predate the cross-domain eviction fix and do not validate the corrected source"
   },
   "runs": [
     {
