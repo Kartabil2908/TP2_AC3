@@ -33,7 +33,7 @@ em um manifesto com caminhos, entradas e hashes registrados.
 
 ## 4. Resultados
 
-Incluir os arquivos gerados por `gem5/analyze_tp2_runs.py`:
+Incluir os arquivos gerados por `tp2/gem5/analyze_tp2_runs.py`:
 
 - `summary.json`
 - `results.csv`

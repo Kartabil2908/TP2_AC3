@@ -1,5 +1,6 @@
 __pycache__/
 *.py[cod]
+*.zip
 matrix_stride
 gem5/build/
 results/

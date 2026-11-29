@@ -234,7 +234,7 @@ def main() -> int:
         / "treasure_lru_rp.cc"
     ).is_file():
         parser.error(
-            "Treasure-LRU overlay is missing; apply gem5/apply_gem5_overlay.py first."
+            "Treasure-LRU overlay is missing; apply tp2/gem5/apply_gem5_overlay.py first."
         )
 
     output_dir.mkdir(parents=True, exist_ok=False)

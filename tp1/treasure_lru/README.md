@@ -2,11 +2,11 @@
 
 This directory contains a replacement-policy module for ChampSim, targeting
 revision `410cee62d9c429c043ea611325ce00e6c303be2a` (the revision recorded in
-`resultados/treasure-lru/evidencias.json`).
+`../resultados/treasure-lru/evidencias.json`).
 
 ## Integrate with ChampSim
 
-Copy this repository's `treasure_lru/treasure_lru/` directory into the ChampSim
+Copy this TP1 module's `treasure_lru/treasure_lru/` directory into the ChampSim
 checkout's `replacement/` directory so the files are at
 `replacement/treasure_lru/`. Select `treasure_lru` as the replacement policy
 in the cache configuration and build that configuration using the normal
@@ -45,7 +45,7 @@ service are not modeled.
 On Windows, with `g++` or `clang++` available in `PATH`:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\run_treasure_buffer_tests.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tp1\tests\run_treasure_buffer_tests.ps1
 ```
 
 The tests compile the same buffer header used by the ChampSim module. They do

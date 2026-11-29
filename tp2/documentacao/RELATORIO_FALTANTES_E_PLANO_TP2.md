@@ -161,12 +161,12 @@ Após as execuções reais, será necessário:
 
 1. Ativar virtualização na BIOS/UEFI.
 2. Instalar Ubuntu no WSL2.
-3. Executar `gem5/setup_gem5_wsl.sh`.
+3. Executar `tp2/gem5/setup_gem5_wsl.sh`.
 4. Confirmar o compilador `build/X86/gem5.opt`.
 
 ### Etapa 2 - Validar o microbenchmark
 
-1. Compilar `benchmarks/matrix_stride`.
+1. Compilar `tp2/benchmarks/matrix_stride`.
 2. Executar o runner matrix/stride com LRU.
 3. Executar o mesmo workload com Treasure-LRU.
 4. Confirmar estatísticas reais de IPC e misses da LLC.
@@ -190,7 +190,7 @@ Após as execuções reais, será necessário:
 
 ### Etapa 5 - Agregar e analisar
 
-1. Executar `gem5/analyze_tp2_runs.py`.
+1. Executar `tp2/gem5/analyze_tp2_runs.py`.
 2. Conferir `summary.json`, `results.csv` e `results.md`.
 3. Gerar gráficos de IPC, misses da LLC e tempo.
 4. Relacionar os resultados com o tipo de workload.
@@ -199,7 +199,7 @@ Após as execuções reais, será necessário:
 
 ### Etapa 6 - Concluir o relatório
 
-1. Preencher `documentacao/TP2_RELATORIO_TEMPLATE.md`.
+1. Preencher `TP2_RELATORIO_TEMPLATE.md`.
 2. Inserir tabelas e gráficos reais.
 3. Registrar limitações do SPEC/PARSEC e da instrumentação.
 4. Comparar a hipótese original com os dados obtidos.

@@ -1,81 +1,67 @@
-# Treasure-LRU
+# Treasure-LRU - TP1 e TP2
 
-Repositório de apoio ao trabalho acadêmico sobre políticas de cache e canais
-laterais. A proposta investiga o overhead de uma política inspirada no
-TreasureCache, comparando-a com LRU. Os artigos de referência e os documentos
-do grupo estão separados das evidências experimentais.
+Repositório acadêmico separado por trabalho prático para facilitar a leitura
+dos resultados, códigos e documentação.
 
-## Contexto e escopo
-
-A proposta inicial descreve uma avaliação no gem5; este repositório contém o
-código-fonte de um módulo experimental para ChampSim e um overlay/runner
-experimental para gem5 v24.1.0.3, mas não os simuladores, os traces ou as
-suítes SPEC/PARSEC. Portanto, os resultados arquivados não são reproduzíveis
-somente com este repositório.
-
-O experimento disponível **não valida a eficácia de segurança do TreasureCache**:
-os contadores `candidate_hits` indicam correspondências no buffer auxiliar, não
-hits reais servidos pelo buffer nem mudanças de latência. Os testes isolados
-validam operações do buffer, não uma defesa contra um atacante e uma vítima
-concorrentes.
-
-## Organização
+## Estrutura
 
 ```text
-artigos/                       PDFs dos quatro trabalhos de referência
-documentos/                    Proposta, trabalhos e material de apresentação
-resultados/treasure-lru/        Relatório, comparação e manifesto dos resultados
-  logs/                         Saídas da compilação, testes e simulações
-treasure_lru/                    Módulo de substituição C++ para ChampSim
-gem5/                            Overlay e runner experimental do TP2
-benchmarks/                      Microbenchmark C matrix/stride
-tests/                           Testes standalone do Treasure Buffer
+artigos/                    Artigos de referência comuns aos dois trabalhos
+tp1/                        Trabalho Prático 1
+  artigos/                  Artigo produzido no TP1
+  documentos/               Documento final e banner
+  treasure_lru/             PoC C++ para ChampSim
+  resultados/               Evidências históricas da PoC
+  tests/                    Testes standalone do buffer
+tp2/                        Trabalho Prático 2
+  documentos/               Proposta AC3___TP2.pdf
+  gem5/                     Overlay, runners e ferramentas de análise
+  benchmarks/               Microbenchmark matrix/stride
+  tests/                    Testes do TP2
+  documentacao/             Checklist e relatório final
 ```
 
-- [Artigos e síntese da literatura](<./artigos/README.md>)
-- [Módulo ChampSim e instruções de integração](<./treasure_lru/README.md>)
-- [Overlay e execução experimental no gem5](<./gem5/README.md>)
-- [Instalação automática no WSL](<./gem5/setup_gem5_wsl.sh>)
-- [Template do relatório final](<./documentacao/TP2_RELATORIO_TEMPLATE.md>)
-- [Relatório do que falta e plano de conclusão](<./documentacao/RELATORIO_FALTANTES_E_PLANO_TP2.md>)
-- [Checklist do TP2](<./gem5/TP2_CHECKLIST.md>)
-- [Microbenchmark matrix/stride](<./benchmarks/matrix_stride.c>)
-- [Teste standalone do Treasure Buffer](<./tests/run_treasure_buffer_tests.ps1>)
-- [Proposta do TP2](<./documentos/AC3___TP2.pdf>)
-- [Trabalho prático anterior](<./documentos/Trabalho_Prático_1__Etapa_3___Final_.pdf>)
-- [Artigo do TP1 em português](<./artigos/ArtigoTP1_Português.pdf>)
-- [Banner do trabalho](<./documentos/Banner AC3.pdf>)
-- [Resultados da PoC](<./resultados/treasure-lru/relatorio.md>)
-- [Manifesto com métricas e hashes](<./resultados/treasure-lru/evidencias.json>)
-- [Comparação em CSV](<./resultados/treasure-lru/comparacao.csv>)
+## TP1
 
-## Resultados arquivados
+O TP1 contém a PoC histórica baseada em ChampSim e Treasure-LRU.
 
-| Cenário | LRU | Treasure-LRU | O que se pode concluir |
-|---|---:|---:|---|
-| Base (`perlbench`, 5 M instruções) | IPC 1,857 | IPC 1,857 | IPC e estatísticas LLC iguais nesta execução |
-| Stress (10 mil instruções) | IPC 0,00861 | IPC 0,00861 | Os contadores do buffer foram exercitados; o desempenho não mudou |
+- [Documento do TP1](<./tp1/documentos/Trabalho_Prático_1__Etapa_3___Final_.pdf>)
+- [Artigo do TP1](<./tp1/artigos/ArtigoTP1_Português.pdf>)
+- [Banner do TP1](<./tp1/documentos/Banner AC3.pdf>)
+- [Código ChampSim](<./tp1/treasure_lru/README.md>)
+- [Resultados históricos da PoC](<./tp1/resultados/treasure-lru/relatorio.md>)
+- [Testes do buffer TP1](<./tp1/tests/run_treasure_buffer_tests.ps1>)
 
-O cenário base registrou zero inserções no buffer; no cenário de stress foram
-registrados 10.173 inserções e 10.162 `candidate_hits`. Ambos usaram um único
-CPU/domínio. Esses números são evidências de instrumentação, não uma medição de
-proteção contra ataques nem uma estimativa geral do overhead. Os logs e métricas
-são de uma compilação anterior à revisão do código agora incluído: essa versão
-armazenava também evicções do mesmo domínio. Portanto, esses contadores não
-representam a política corrigida abaixo e não foram reproduzidos.
+Os contadores históricos são evidências de uma compilação anterior à revisão
+que passou a rejeitar evicções do mesmo domínio. Eles não validam a eficácia
+de segurança nem o custo atual da implementação.
 
-## Lacunas para uma avaliação reproduzível
+## TP2
 
-1. Reproduzir a compilação do módulo na revisão exata do ChampSim e arquivar as
-   configurações e o script de execução.
-2. Disponibilizar a origem do trace ou instruções para obtê-lo, documentando
-   hashes e parâmetros de aquecimento e simulação.
-3. Executar workloads representativos e cenários concorrentes com domínios de
-   segurança distintos.
-4. Medir hits e latências efetivamente servidos pelo buffer, comportamento da
-   LLC/DRAM e overhead em relação ao baseline.
-5. Revisar as alegações dos documentos anteriores: a PoC atual não demonstra
-   “falsos hits” reais nem mitigação de ataques.
+O TP2 contém a preparação experimental no gem5 para comparar LRU e
+Treasure-LRU com O3CPU, caches privadas L1, LLC L2 compartilhada e modo SE.
 
-Os caminhos absolutos de Linux no manifesto descrevem o ambiente original de
-execução e não são comandos executáveis neste repositório.
+- [Proposta do TP2](<./tp2/documentos/AC3___TP2.pdf>)
+- [Instruções e estado do gem5](<./tp2/gem5/README.md>)
+- [Overlay do gem5](<./tp2/gem5/apply_gem5_overlay.py>)
+- [Runner matrix/stride](<./tp2/gem5/run_tp2_matrix.py>)
+- [Runner SPEC/PARSEC](<./tp2/gem5/run_tp2_workloads.py>)
+- [Agregador de resultados](<./tp2/gem5/analyze_tp2_runs.py>)
+- [Microbenchmark C](<./tp2/benchmarks/matrix_stride.c>)
+- [Checklist do TP2](<./tp2/documentacao/TP2_CHECKLIST.md>)
+- [Template do relatório](<./tp2/documentacao/TP2_RELATORIO_TEMPLATE.md>)
+- [Estado atual e plano de conclusão](<./tp2/documentacao/RELATORIO_FALTANTES_E_PLANO_TP2.md>)
+
+## Artigos comuns
+
+- [Síntese da literatura](<./artigos/README.md>)
+- [TreasureCache](<./artigos/TreasureCache_Hiding_Cache_Evictions_Against_Side_Channel_Attacks.pdf>)
+- [Dynamic Soft Isolation](<./artigos/Dynamic soft isolation and restricted eviction for cache side channel.pdf>)
+- [Ataques LLC em nuvem pública](<./artigos/Last-Level Cache Side-Channel Attacks Are Feasible.pdf>)
+- [GhostCache](<./artigos/GhostCache_ Timer-_and Counter_Free Cache Attacks Exploiting.pdf>)
+
+## Limitação global
+
+O repositório possui infraestrutura reproduzível e testes locais. A execução
+real no gem5, SPEC/PARSEC e os resultados finais ainda dependem de Linux/WSL,
+workloads licenciados e compilação do gem5.

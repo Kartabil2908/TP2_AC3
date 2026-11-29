@@ -5,14 +5,14 @@
 - [ ] Habilitar virtualização na BIOS e instalar uma distro Linux no WSL.
 - [ ] Instalar compilador, Python, SCons e dependências gem5 no Linux/WSL.
 - [ ] Clonar o gem5 e fixar exatamente a tag `v24.1.0.3`.
-- [ ] Aplicar `gem5/apply_gem5_overlay.py`.
+- [ ] Aplicar `tp2/gem5/apply_gem5_overlay.py`.
 - [ ] Compilar `build/X86/gem5.opt`.
-- [ ] Compilar `benchmarks/matrix_stride` para Linux x86-64.
+- [ ] Compilar `tp2/benchmarks/matrix_stride` para Linux x86-64.
 - [ ] Executar o runner matrix/stride.
 - [ ] Obter e licenciar o SPEC CPU 2017.
 - [ ] Obter o PARSEC 3.0 e compilar os bins de `x264` e `freqmine`.
 - [ ] Criar o manifesto real substituindo os placeholders.
-- [ ] Executar `gem5/run_tp2_workloads.py`.
+- [ ] Executar `tp2/gem5/run_tp2_workloads.py`.
 - [ ] Gerar `summary.json`, `results.csv` e `results.md`.
 - [ ] Conferir pelo menos três repetições por workload.
 - [ ] Registrar hashes das entradas, comandos e versões.
