@@ -27,6 +27,8 @@ artigos/                       PDFs dos quatro trabalhos de referência
 documentos/                    Proposta, trabalhos e material de apresentação
 resultados/treasure-lru/        Relatório, comparação e manifesto dos resultados
   logs/                         Saídas da compilação, testes e simulações
+treasure_lru/                    Modelo trace-driven executável em Python
+tests/                           Testes unitários do modelo
 ```
 
 - [Artigos e síntese da literatura](<./artigos/README.md>)
@@ -37,6 +39,22 @@ resultados/treasure-lru/        Relatório, comparação e manifesto dos resulta
 - [Resultados da PoC](<./resultados/treasure-lru/relatorio.md>)
 - [Manifesto com métricas e hashes](<./resultados/treasure-lru/evidencias.json>)
 - [Comparação em CSV](<./resultados/treasure-lru/comparacao.csv>)
+- [Modelo executável e protocolo](<./resultados/treasure-lru/modelo-executavel.md>)
+- [Resultados sintéticos do modelo](<./resultados/treasure-lru/modelo.csv>)
+
+## Executar o modelo trace-driven
+
+Requer Python 3.10+ e não depende de pacotes externos:
+
+```powershell
+python -m unittest discover -s tests -v
+python -m treasure_lru --rounds 20 --output resultados/treasure-lru/modelo.csv
+```
+
+O comando gera traces sintéticos `compute`, `memory` e `contention`, compara
+LRU com Treasure-LRU e imprime/grava as métricas em CSV. Os parâmetros de
+cache, FIFO e latência podem ser ajustados com `--sets`, `--ways`,
+`--buffer-capacity`, `--llc-hit-cycles` e `--memory-cycles`.
 
 ## Resultados arquivados
 
@@ -65,3 +83,9 @@ proteção contra ataques nem uma estimativa geral do overhead.
 
 Os caminhos absolutos de Linux no manifesto descrevem o ambiente original de
 execução e não são comandos executáveis neste repositório.
+
+O novo modelo em Python é uma ferramenta didática trace-driven: não é uma
+integração com gem5/ChampSim, não modela CPU/O3, coerência, escrita,
+prefetching, DRAM ou execução concorrente e não reproduz o SPEC/PARSEC. Suas
+latências são parâmetros ilustrativos; os resultados não devem ser apresentados
+como IPC, tempo de execução real ou validação de segurança.

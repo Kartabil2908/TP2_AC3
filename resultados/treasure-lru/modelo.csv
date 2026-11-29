@@ -1,0 +1,7 @@
+workload,policy,requests,llc_hits,llc_misses,llc_miss_rate,candidate_hits,memory_misses,memory_miss_rate,cross_domain_evictions,buffer_insertions,buffer_overwrites,buffer_occupancy,modeled_cycles
+compute,lru,160,152,8,0.05,0,8,0.05,0,0,0,0,3264
+compute,treasure-lru,160,152,8,0.05,0,8,0.05,0,0,0,0,3264
+memory,lru,5120,0,5120,1.0,0,5120,1.0,0,0,0,0,921600
+memory,treasure-lru,5120,0,5120,1.0,0,5120,1.0,0,0,0,0,921600
+contention,lru,960,0,960,1.0,0,960,1.0,312,0,0,0,172800
+contention,treasure-lru,960,0,960,1.0,160,800,0.8333333333333334,312,312,296,16,145920
