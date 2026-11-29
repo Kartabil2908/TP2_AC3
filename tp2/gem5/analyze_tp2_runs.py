@@ -27,16 +27,27 @@ def pair_runs(runs: Iterable[Dict[str, str]]) -> list:
     return list(pairs.items())
 
 
+PROFILE_LABELS_PTBR = {
+    "LLC-resident": "Residente na LLC",
+    "memory-intensive sequential": "Uso intensivo de memória com acesso sequencial",
+    "memory-intensive strided": "Uso intensivo de memória com acesso em saltos",
+    "controlled physical LLC-set conflict": "Conflito físico controlado em um conjunto da LLC",
+    "Memory-intensive": "Uso intensivo de memória",
+    "Compute-intensive": "Uso intensivo de processamento",
+}
+
+
 def markdown_table(rows: Iterable[Dict[str, object]]) -> str:
     lines = [
-        "| Suite | Workload | Perfil | Repeticao | CPUs/threads | "
-        "IPC LRU | IPC Treasure | Δ IPC % | "
-        "Miss rate LRU | Miss rate Treasure | Δ miss rate % | "
-        "Tempo LRU (s) | Tempo Treasure (s) | Δ tempo % |",
+        '| Suíte | Carga de trabalho | Perfil | Repetição | Núcleos/threads | '
+        'IPC LRU | IPC Treasure-LRU | Δ IPC % | '
+        'Taxa de falhas LRU | Taxa de falhas Treasure-LRU | Δ taxa de falhas % | '
+        'Tempo LRU (s) | Tempo Treasure-LRU (s) | Δ tempo % |',
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for row in rows:
         row = dict(row)
+        row["profile"] = PROFILE_LABELS_PTBR.get(row["profile"], row["profile"])
         row.setdefault("repetition", 1)
         row.setdefault("miss_rate_delta", percent_change(row["lru_miss_rate"], row["treasure_miss_rate"]))
         for metric in ("ipc_delta", "miss_rate_delta", "time_delta"):
@@ -53,7 +64,7 @@ def markdown_table(rows: Iterable[Dict[str, object]]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Aggregate real gem5 TP2 runs into CSV and Markdown."
+        description='Consolida execuções reais do TP2 no gem5 em CSV e Markdown.'
     )
     parser.add_argument("--runs-json", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -150,8 +161,10 @@ def main() -> int:
         "# Resultados do TP2\n\n"
         "Os dados abaixo são derivados exclusivamente de estatísticas gem5 "
         "reais. Nenhum valor deste arquivo foi estimado ou sintetizado.\n\n"
-        "Cada linha corresponde a uma repeticao pareada. N/A indica que a "
-        "variacao percentual tem denominador zero.\n\n"
+        'Cada linha corresponde a uma repetição pareada. N/A indica que a '
+        'variação percentual tem denominador zero.\n\n'
+        "As taxas de falhas são proporções entre 0 e 1; multiplique por 100 para obter porcentagens. "
+        "Os nomes das cargas correspondem aos identificadores dos cenários.\n\n"
         + markdown_table(measured_rows)
         + "\n",
         encoding="utf-8",

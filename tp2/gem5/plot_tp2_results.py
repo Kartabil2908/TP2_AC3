@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot measured gem5 paired-run means and standard deviations."""
+'Gera gráficos das médias e dos desvios padrão dos pares medidos no gem5.'
 import argparse
 import hashlib
 import json
@@ -31,7 +31,7 @@ def main():
               "controlled_collision": "Colis\u00e3o\ncontrolada"}
     for axis, metric, ylabel, factor in zip(
         axes, ("ipc", "miss_rate", "seconds"),
-        ("IPC m\u00e9dio (instru\u00e7\u00f5es/ciclo)", "Taxa de misses da LLC (%)", "Tempo simulado da ROI (\u00b5s)"),
+        ("IPC m\u00e9dio (instru\u00e7\u00f5es/ciclo)", 'Taxa de falhas da LLC (%)', "Tempo simulado da ROI (\u00b5s)"),
         (1, 100, 1e6),
     ):
         highest = 0.0
@@ -70,7 +70,7 @@ def main():
     (output / "plot_environment.json").write_text(json.dumps({
         "matplotlib": matplotlib.__version__, "numpy": np.__version__,
         "summary_sha256": hashlib.sha256(args.summary.read_bytes()).hexdigest(),
-        "error_bars": "sample standard deviation of measured repetitions",
+        "error_bars": 'desvio padrão amostral das repetições medidas',
     }, indent=2) + "\n", encoding="utf-8")
     print(output / "comparacao_microbenchmarks.png")
 

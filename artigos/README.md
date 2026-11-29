@@ -15,7 +15,7 @@ Secure Computing*, 21(5), 2024.
 
 Em vez de impedir todas as evicções da LLC, o TreasureCache conserva evicções
 exploráveis em um buffer auxiliar pequeno e especializado. Uma consulta
-posterior pode ser atendida pelo buffer com latência próxima à de um hit na LLC,
+posterior pode ser atendida pelo buffer com latência próxima à de um acerto na LLC,
 reduzindo a diferença temporal que o atacante tentaria observar. A proposta
 também usa informação de compartilhamento/evictor e políticas de inserção e
 substituição seguras para administrar o buffer.
@@ -25,7 +25,7 @@ implementação e a avaliação do artigo são mais completas do que os contador
 estatísticos encontrados neste repositório; os dois resultados não devem ser
 tratados como equivalentes.
 
-## 2. Dynamic Soft Isolation and Restricted Eviction (DSI-RE)
+## 2. Isolamento brando dinâmico e evicção restrita com DSI-RE
 
 **Chuan Lu, Senlin Luo e Limin Pan.** “Dynamic soft isolation and restricted
 eviction for cache side channel attack defense.” *Computers & Security*, 161,
@@ -37,7 +37,7 @@ O artigo propõe rótulos de domínio e fronteiras de isolamento ajustáveis
 dinamicamente, combinados com restrições de substituição que consideram a
 intenção/comportamento observado. A motivação é evitar partições rígidas que
 desperdicem capacidade ou não acomodem todos os processos protegidos. Os autores
-relatam overhead inferior a 0,5% nos experimentos deles.
+relatam custo adicional de desempenho inferior a 0,5% nos experimentos deles.
 
 **Relação com o projeto:** fornece contexto para isolamento e restrição de
 evicções, mas é uma política distinta do buffer de evicções do TreasureCache.
@@ -57,8 +57,8 @@ apresentadas estão filtragem e poda de endereços para construir conjuntos de
 evicção, sondagem paralela e análise espectral para identificar o conjunto da
 vítima.
 
-**Relação com o projeto:** justifica avaliar ameaças realistas e workloads
-concorrentes; uma simulação single-core isolada não reproduz o cenário do
+**Relação com o projeto:** justifica avaliar ameaças realistas e cargas de trabalho
+concorrentes; uma simulação com um núcleo isolada não reproduz o cenário do
 artigo.
 
 ## 4. GhostCache — ataque sem temporizador/contador

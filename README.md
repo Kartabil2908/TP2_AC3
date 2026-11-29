@@ -12,13 +12,13 @@ tp1/                        Trabalho Prático 1
   documentos/               Documento final e banner
   treasure_lru/             PoC C++ para ChampSim
   resultados/               Evidências históricas da PoC
-  tests/                    Testes standalone do buffer
+  tests/                    Testes isolados do buffer
 tp2/                        Trabalho Prático 2
   documentos/               Proposta AC3___TP2.pdf
-  gem5/                     Overlay, runners e ferramentas de análise
-  benchmarks/               Microbenchmark matrix/stride
+  gem5/                     Integração, scripts de execução e ferramentas de análise
+  benchmarks/               Teste de matriz com saltos de acesso
   tests/                    Testes do TP2
-  documentacao/             Checklist e relatório final
+  documentacao/             Lista de verificação e relatório final
 ```
 
 ## TP1
@@ -43,13 +43,13 @@ Treasure-LRU com O3CPU, caches privadas L1, LLC L2 compartilhada e modo SE.
 
 - [Proposta do TP2](<./tp2/documentos/AC3___TP2.pdf>)
 - [Instruções e estado do gem5](<./tp2/gem5/README.md>)
-- [Overlay do gem5](<./tp2/gem5/apply_gem5_overlay.py>)
-- [Runner matrix/stride](<./tp2/gem5/run_tp2_matrix.py>)
-- [Runner SPEC/PARSEC](<./tp2/gem5/run_tp2_workloads.py>)
+- [Alterações de integração do gem5](<./tp2/gem5/apply_gem5_overlay.py>)
+- [Script de execução matrix/stride](<./tp2/gem5/run_tp2_matrix.py>)
+- [Script de execução SPEC/PARSEC](<./tp2/gem5/run_tp2_workloads.py>)
 - [Agregador de resultados](<./tp2/gem5/analyze_tp2_runs.py>)
 - [Microbenchmark C](<./tp2/benchmarks/matrix_stride.c>)
-- [Checklist do TP2](<./tp2/documentacao/TP2_CHECKLIST.md>)
-- [Template do relatório](<./tp2/documentacao/TP2_RELATORIO_TEMPLATE.md>)
+- [Lista de verificação do TP2](<./tp2/documentacao/TP2_CHECKLIST.md>)
+- [Modelo do relatório](<./tp2/documentacao/TP2_RELATORIO_TEMPLATE.md>)
 - [Estado atual e plano de conclusão](<./tp2/documentacao/RELATORIO_FALTANTES_E_PLANO_TP2.md>)
 
 ## Artigos comuns
@@ -73,6 +73,6 @@ política. As saídas foram validadas e os seis pares auditados. Consulte o
 e a [reprodução](<./tp2/parsec/README.md>). Os dois recortes somam 36 simulações
 aceitas; o projeto tem 43 testes Python aprovados.
 
-SPEC continua pendente. A política é instrumentação de tags: não serve dados
+SPEC continua pendente. A política é instrumentação de identificadores de blocos: não serve dados
 nem modela a latência de uma defesa funcional. Os relatórios não concluem
-eficácia de segurança ou overhead de uma implementação completa TreasureCache.
+eficácia de segurança ou custo adicional de desempenho de uma implementação completa TreasureCache.

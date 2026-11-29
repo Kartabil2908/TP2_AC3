@@ -20,7 +20,7 @@ A hipótese da proposta era de impacto pequeno em programas mais voltados ao pro
 - Criar testes de matriz para provocar acessos e conflitos na memória.
 - Executar os programas `x264` e `freqmine` do PARSEC.
 - Executar `mcf`, `gcc` e `perlbench` do SPEC CPU 2017.
-- Medir IPC, taxa de misses da cache e tempo simulado.
+- Medir IPC, taxa de falhas da cache e tempo simulado.
 - Guardar código, configurações, entradas, comandos e resultados para permitir a reprodução.
 
 ## 3. O que significa cada coisa
@@ -33,22 +33,22 @@ Na máquina simulada, cada núcleo tem sua própria **L1I**, para instruções, 
 
 Uma **linha de cache** é o bloco de dados armazenado e transferido de uma vez. Nos testes, cada linha tem 64 bytes.
 
-### Hit, miss e evicção
+### Acerto, falha e evicção
 
-- **Hit:** o dado foi encontrado na cache consultada.
-- **Miss:** o dado não estava nessa cache e precisa ser buscado em outro nível.
+- **Acerto (hit):** o dado foi encontrado na cache consultada.
+- **Falha (miss):** o dado não estava nessa cache e precisa ser buscado em outro nível.
 - **Evicção:** uma linha foi retirada da cache para abrir espaço.
 - **Evicção cruzada:** um núcleo provoca a retirada de uma linha identificada como pertencente a outro núcleo, conforme os rótulos usados na instrumentação.
 
-### LRU, FIFO e Treasure Buffer
+### LRU, FIFO e buffer auxiliar
 
 O **LRU** escolhe para retirada a linha menos recentemente utilizada. Ele foi a referência dos experimentos.
 
 O **FIFO** retira primeiro a entrada que chegou primeiro. Essa regra organiza as 16 posições do buffer auxiliar.
 
-Na proposta, o **Treasure Buffer** deveria reter temporariamente dados removidos e participar do mecanismo de ocultação das evicções. A intenção era dificultar ataques que observam efeitos da cache, como diferenças no tempo de acesso.
+Na proposta, o **buffer auxiliar Treasure** deveria reter temporariamente dados removidos e participar do mecanismo de ocultação das evicções. A intenção era dificultar ataques que observam efeitos da cache, como diferenças no tempo de acesso.
 
-**No código atual, o buffer guarda tags e metadados, não os dados completos.** Uma tag identifica o bloco. Encontrar uma tag no buffer é registrado como um candidato, mas não significa que o buffer forneceu os dados ao processador.
+**No código atual, o buffer guarda identificadores de blocos e metadados, não os dados completos.** Esse identificador também é chamado de tag. Uma correspondência no buffer é registrada como um candidato, mas não significa que o buffer forneceu os dados ao processador.
 
 ### ChampSim e gem5
 
@@ -79,7 +79,7 @@ O **aquecimento** deixa o programa começar a trabalhar e preencher as caches an
 A **ROI**, região de interesse, é o trecho escolhido para medir. No início dela, zeramos os contadores, preservando os conteúdos das caches e do buffer.
 
 - **IPC:** instruções concluídas por ciclo simulado.
-- **Taxa de misses da LLC:** porcentagem dos acessos à L2 que não encontraram a linha nela.
+- **Taxa de falhas da LLC:** porcentagem dos acessos à L2 que não encontraram a linha nela.
 - **Tempo simulado:** duração da janela na máquina modelada. Não é o tempo que o computador levou para rodar o simulador.
 - **µs:** microssegundo, equivalente a um milionésimo de segundo.
 
@@ -89,7 +89,7 @@ A **ROI**, região de interesse, é o trecho escolhido para medir. No início de
 
 - Preparamos o Ubuntu 24.04 no WSL2 e as ferramentas de compilação.
 - Compilamos o gem5 na versão `v24.1.0.3`.
-- Integramos o buffer FIFO de 16 tags e os contadores à LLC.
+- Integramos o buffer FIFO de 16 identificadores de blocos e os contadores à LLC.
 - Mantivemos o comportamento efetivo do LRU no protótipo.
 - Corrigimos a identificação dos núcleos antes e depois da troca Atomic/O3.
 - Corrigimos problemas de associação de processos e sincronização das threads nessa troca.
@@ -105,7 +105,7 @@ A **ROI**, região de interesse, é o trecho escolhido para medir. No início de
 | L2 compartilhada | 2 MiB, 16 vias |
 | Linha de cache | 64 bytes |
 | Memória | 8 GiB, DDR3_1600_8x8 |
-| Buffer instrumentado | FIFO de 16 tags |
+| Buffer instrumentado | FIFO de 16 identificadores de blocos |
 
 O hardware e as entradas foram mantidos iguais dentro de cada par LRU/protótipo.
 
@@ -128,7 +128,7 @@ Esses testes usam dois processos independentes, cada um com uma thread. Após a 
 
 Os valores abaixo são médias de três repetições e foram iguais para LRU e protótipo.
 
-| Cenário | IPC médio dos dois núcleos | Misses LLC (%) | Tempo da ROI (µs) |
+| Cenário | IPC médio dos dois núcleos | Falhas da LLC (%) | Tempo da ROI (µs) |
 |---|---:|---:|---:|
 | `llc_resident` | 1,605268 | 0,000 | 59,9825 |
 | `sequential` | 0,318881 | 100,000 | 376,6035 |
@@ -163,22 +163,22 @@ Uma tentativa anterior com `QP=20` apresentou diferenças nos pixels e foi desca
 
 Foram **12 simulações aceitas**: dois programas, três repetições e duas políticas.
 
-Cada programa executa em um processo com threads reais e memória compartilhada. Foram provisionados quatro núcleos e solicitados dois workers, as threads de trabalho. Isso não significa quatro núcleos ativos ao mesmo tempo.
+Cada programa executa em um processo com threads reais e memória compartilhada. Foram provisionados quatro núcleos e solicitadas duas threads de trabalho. Isso não significa quatro núcleos ativos ao mesmo tempo.
 
-Após a preparação Atomic e a troca para O3, usamos 100 mil instruções de aquecimento no núcleo 1 e uma janela de 300 mil instruções nesse núcleo. As instruções dos demais núcleos também foram registradas. No x264, aguardamos atividade do segundo worker antes da troca para O3.
+Após a preparação Atomic e a troca para O3, usamos 100 mil instruções de aquecimento no núcleo 1 e uma janela de 300 mil instruções nesse núcleo. As instruções dos demais núcleos também foram registradas. No x264, aguardamos atividade da segunda thread de trabalho antes da troca para O3.
 
 ### Resultados do PARSEC
 
 Os valores abaixo são médias de três repetições e foram iguais para LRU e protótipo.
 
-| Programa | IPC agregado | Misses LLC (%) | Tempo da ROI (µs) |
+| Programa | IPC agregado | Falhas da LLC (%) | Tempo da ROI (µs) |
 |---|---:|---:|---:|
 | `freqmine` | 0,561996 | 99,954217 | 534,3895 |
 | `x264` sem perdas | 3,289900 | 11,519845 | 84,2410 |
 
 Aqui o IPC é **agregado**: soma das instruções de todos os núcleos dividida pelos ciclos transcorridos. Ele tem definição diferente do IPC médio usado na tabela dos microbenchmarks.
 
-Por repetição, o `freqmine` registrou 5.446 evicções cruzadas, inserções e sobrescritas; o `x264` registrou 119 de cada. Ambos tiveram zero candidatos de tags nessas janelas. Houve quatro evicções sem domínio reconhecido no `freqmine` e nenhuma no `x264`.
+Por repetição, o `freqmine` registrou 5.446 evicções cruzadas, inserções e sobrescritas; o `x264` registrou 119 de cada. Ambos tiveram zero candidatos de identificadores de blocos nessas janelas. Houve quatro evicções sem domínio reconhecido no `freqmine` e nenhuma no `x264`.
 
 ## 7. Como conferimos os resultados
 
@@ -223,11 +223,11 @@ Já podemos descrever o ambiente, o código de instrumentação, os testes, a va
 
 Os contadores mostram que a instrumentação foi acionada e registrou conflitos e pressão no FIFO. As métricas de desempenho foram iguais entre LRU e protótipo nas janelas avaliadas.
 
-**Isso não significa que uma defesa Treasure-LRU completa tenha overhead zero.** O protótipo mantém o LRU efetivo e não fornece dados pelo buffer nem modela seu custo de proteção. Por isso, os resultados atuais ainda não respondem integralmente à hipótese original.
+**Isso não significa que uma defesa Treasure-LRU completa tenha custo adicional zero.** O protótipo mantém o LRU efetivo e não fornece dados pelo buffer nem modela seu custo de proteção. Por isso, os resultados atuais ainda não respondem integralmente à hipótese original.
 
 ## 11. De onde vieram as informações
 
-- Proposta original: `AC3___TP2.pdf`, especialmente as partes de metodologia e workloads.
+- Proposta original: `AC3___TP2.pdf`, especialmente as partes de metodologia e cargas de trabalho.
 - Relatório e estatísticas dos microbenchmarks: `TP2_microbenchmarks_2026-11-29/resultados/`.
 - Relatório, estatísticas e validações PARSEC: `TP2_PARSEC_2026-11-29/resultados/`.
 - Estado atualizado: `RELATORIO_FALTANTES_E_PLANO_TP2.md` e `TP2_CHECKLIST.md` no código entregue do TP2.

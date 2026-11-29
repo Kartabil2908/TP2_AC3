@@ -8,6 +8,6 @@ banner, módulo Treasure-LRU para ChampSim e evidências históricas.
 - [Banner](<./documentos/Banner AC3.pdf>)
 - [Código ChampSim](<./treasure_lru/README.md>)
 - [Relatório dos resultados históricos](<./resultados/treasure-lru/relatorio.md>)
-- [Testes standalone](<./tests/run_treasure_buffer_tests.ps1>)
+- [Testes isolados](<./tests/run_treasure_buffer_tests.ps1>)
 
 Os arquivos históricos não reproduzem a revisão atual do buffer corrigido.

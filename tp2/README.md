@@ -1,6 +1,6 @@
 # Trabalho Prático 2
 
-Esta seção contém a proposta, o microbenchmark, o overlay e os runners do TP2.
+Esta seção contém a proposta, o microbenchmark, o conjunto de alterações de integração e os scripts de execução do TP2.
 
 - [Proposta](<./documentos/AC3___TP2.pdf>)
 - [Microbenchmark](<./benchmarks/matrix_stride.c>)

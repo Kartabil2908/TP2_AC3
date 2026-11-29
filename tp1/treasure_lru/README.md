@@ -1,18 +1,19 @@
-# ChampSim Treasure-LRU module
+# Módulo Treasure-LRU para ChampSim
 
-This directory contains a replacement-policy module for ChampSim, targeting
-revision `410cee62d9c429c043ea611325ce00e6c303be2a` (the revision recorded in
-`../resultados/treasure-lru/evidencias.json`).
+Esta pasta contém um módulo de política de substituição para ChampSim,
+destinado à revisão `410cee62d9c429c043ea611325ce00e6c303be2a`, registrada
+em `../resultados/treasure-lru/evidencias.json`.
 
-## Integrate with ChampSim
+## Integração com o ChampSim
 
-Copy this TP1 module's `treasure_lru/treasure_lru/` directory into the ChampSim
-checkout's `replacement/` directory so the files are at
-`replacement/treasure_lru/`. Select `treasure_lru` as the replacement policy
-in the cache configuration and build that configuration using the normal
-ChampSim workflow for the pinned revision.
+Copie a pasta `treasure_lru/treasure_lru/` deste módulo do TP1 para a pasta
+`replacement/` da cópia do ChampSim. Os arquivos devem ficar em
+`replacement/treasure_lru/`. Selecione `treasure_lru` como política de
+substituição na configuração da cache e compile conforme o procedimento
+do ChampSim para a revisão indicada.
 
-For example, save this as `treasure_config.json` in the ChampSim checkout:
+Por exemplo, salve o conteúdo abaixo como `treasure_config.json` na pasta
+do ChampSim:
 
 ```json
 {
@@ -22,33 +23,35 @@ For example, save this as `treasure_config.json` in the ChampSim checkout:
 }
 ```
 
-Then run `./config.sh treasure_config.json` followed by `make`, as described in
-the ChampSim README, from a Linux/WSL environment. The resulting executable can
-be run with the usual `--warmup-instructions`, `--simulation-instructions`,
-and trace arguments.
+Em Linux ou WSL, execute `./config.sh treasure_config.json` e depois `make`,
+conforme o guia do ChampSim. O executável aceita os argumentos usuais
+`--warmup-instructions`, `--simulation-instructions` e o arquivo de registro
+de acessos previamente coletado, chamado trace.
 
-The module implements LRU replacement and records the filling CPU as a
-simplified security-domain ID. On a valid cross-domain eviction, it places the
-victim's block address and owner ID in a 16-entry FIFO buffer. A later
-same-domain tag check is counted as a `candidate_hit`; it is **not** returned
-as a cache hit and does not change ChampSim's latency, memory requests, or
-program execution. These counters are instrumentation only, not evidence that
-the side channel is mitigated.
+O módulo mantém a substituição LRU e registra o núcleo que preencheu a linha
+como um identificador simplificado de domínio. Em uma evicção válida entre
+domínios, coloca o endereço do bloco removido e o identificador do proprietário
+em um buffer FIFO de 16 entradas. Uma correspondência posterior do mesmo
+domínio incrementa `candidate_hit`; **não** é retornada como acerto de cache
+nem altera a latência, as requisições de memória ou a execução do programa.
+Esses contadores representam instrumentação, não evidência de mitigação
+de ataques de canal lateral.
 
-The buffer is a shadow structure: refill removes matching buffered copies, and
-the candidate lookup does not refresh FIFO order. Domain IDs are CPU indices,
-not operating-system process IDs. Shared data, coherence, and actual buffer
-service are not modeled.
+O buffer é uma estrutura auxiliar de acompanhamento: um novo preenchimento
+remove cópias correspondentes, e a consulta não altera a ordem FIFO.
+Os domínios são índices de núcleos, não identificadores de processos do
+sistema operacional. Compartilhamento de dados, coerência e fornecimento
+efetivo de dados pelo buffer não são modelados.
 
-## Run the standalone buffer tests
+## Execução dos testes isolados do buffer
 
-On Windows, with `g++` or `clang++` available in `PATH`:
+No Windows, com `g++` ou `clang++` disponível em `PATH`:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tp1\tests\run_treasure_buffer_tests.ps1
 ```
 
-The tests compile the same buffer header used by the ChampSim module. They do
-not compile the full module; that requires the pinned ChampSim source tree and
-its build dependencies. This module targets ChampSim, not gem5. A gem5 port
-requires a separate implementation against gem5's cache/replacement APIs.
+Os testes compilam o mesmo cabeçalho do buffer usado pelo módulo. Não compilam
+o módulo completo, que exige o código do ChampSim na revisão indicada e suas
+dependências. Este módulo é destinado ao ChampSim. Uma versão para gem5 exige
+implementação própria nas interfaces de cache e substituição do gem5.
