@@ -54,7 +54,7 @@
       "suite": "Autoral",
       "name": "matrix_stride",
       "profile": "synthetic stress",
-      "executable": "/absolute/path/to/TP2_AC3/benchmarks/matrix_stride",
+      "executable": "/absolute/path/to/TP2_AC3/tp2/benchmarks/matrix_stride",
       "options": "1024 2048 1 8",
       "threads": 2
     }

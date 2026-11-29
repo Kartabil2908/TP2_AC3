@@ -1,4 +1,5 @@
 #include "gem5/src/mem/cache/replacement_policies/treasure_buffer.hh"
+#include "gem5/src/mem/cache/replacement_policies/treasure_domain.hh"
 
 #include <cassert>
 #include <cstdint>
@@ -6,6 +7,24 @@
 int main()
 {
     using gem5::replacement_policy::TreasureBuffer;
+    using gem5::replacement_policy::treasureDomainForName;
+    using gem5::replacement_policy::UnknownTreasureDomain;
+    const std::vector<std::string> prefixes{"cpu0", "cpu1"};
+    assert(treasureDomainForName("cpu0.icache", prefixes) == 0);
+    assert(treasureDomainForName("cpu0.dcache", prefixes) == 0);
+    assert(treasureDomainForName("cpu0.mmu.walker", prefixes) == 0);
+    assert(treasureDomainForName("cpu1.data", prefixes) == 1);
+    assert(treasureDomainForName("cpu10.data", prefixes) == UnknownTreasureDomain);
+    assert(treasureDomainForName("l2", prefixes) == UnknownTreasureDomain);
+    assert(treasureDomainForName("cpu0bad", prefixes) == UnknownTreasureDomain);
+    const std::vector<std::string> aliases{"cpu0|switch_cpus0", "cpu1|switch_cpus1"};
+    assert(treasureDomainForName("cpu0.data", aliases) == 0);
+    assert(treasureDomainForName("switch_cpus0.data", aliases) == 0);
+    assert(treasureDomainForName("cpu1.inst", aliases) == 1);
+    assert(treasureDomainForName("switch_cpus1.inst", aliases) == 1);
+    assert(treasureDomainForName("switch_cpus10.data", aliases) == UnknownTreasureDomain);
+    assert(treasureDomainForName("cpu10.data", aliases) == UnknownTreasureDomain);
+    assert(treasureDomainForName("switch_cpus1bad", aliases) == UnknownTreasureDomain);
 
     TreasureBuffer buffer;
     assert(buffer.size() == 0);

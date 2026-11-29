@@ -1,0 +1,5 @@
+workload,policy,repetitions,ipc_aggregate_mean,ipc_aggregate_stddev,ipc_per_provisioned_core_mean,ipc_per_provisioned_core_stddev,l2_accesses_mean,l2_accesses_stddev,l2_misses_mean,l2_misses_stddev,l2_miss_rate_mean,l2_miss_rate_stddev,sim_seconds_mean,sim_seconds_stddev
+freqmine,lru,3,0.5619964464122144,0.0,0.1404991116030536,0.0,10921.0,0.0,10916.0,0.0,0.9995421664682721,0.0,0.0005343895,0.0
+freqmine,treasure_lru,3,0.5619964464122144,0.0,0.1404991116030536,0.0,10921.0,0.0,10916.0,0.0,0.9995421664682721,0.0,0.0005343895,0.0
+x264,lru,3,3.289900404791016,0.0,0.822475101197754,0.0,1033.0,0.0,119.0,0.0,0.11519845111326234,0.0,8.4241e-05,0.0
+x264,treasure_lru,3,3.289900404791016,0.0,0.822475101197754,0.0,1033.0,0.0,119.0,0.0,0.11519845111326234,0.0,8.4241e-05,0.0

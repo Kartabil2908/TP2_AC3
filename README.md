@@ -62,6 +62,17 @@ Treasure-LRU com O3CPU, caches privadas L1, LLC L2 compartilhada e modo SE.
 
 ## Limitação global
 
-O repositório possui infraestrutura reproduzível e testes locais. A execução
-real no gem5, SPEC/PARSEC e os resultados finais ainda dependem de Linux/WSL,
-workloads licenciados e compilação do gem5.
+O recorte de microbenchmarks foi executado no gem5 v24.1.0.3 em 29/11/2026:
+24 simulações, quatro cenários, três repetições pareadas e 31 testes locais
+aprovados. Consulte o [relatório experimental](<./tp2/documentacao/resultados_microbenchmarks/relatorio_microbenchmarks.md>).
+
+PARSEC também foi executado: 12 medições aceitas, x264 sem perdas com dois
+quadros de simsmall e freqmine simsmall completo, com três repetições por
+política. As saídas foram validadas e os seis pares auditados. Consulte o
+[relatório PARSEC](<./tp2/documentacao/resultados_parsec/relatorio_parsec.md>)
+e a [reprodução](<./tp2/parsec/README.md>). Os dois recortes somam 36 simulações
+aceitas; o projeto tem 43 testes Python aprovados.
+
+SPEC continua pendente. A política é instrumentação de tags: não serve dados
+nem modela a latência de uma defesa funcional. Os relatórios não concluem
+eficácia de segurança ou overhead de uma implementação completa TreasureCache.

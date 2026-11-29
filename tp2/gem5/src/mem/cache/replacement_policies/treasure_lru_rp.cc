@@ -8,6 +8,7 @@
 #include "mem/packet.hh"
 #include "params/TreasureLRURP.hh"
 #include "sim/cur_tick.hh"
+#include "sim/system.hh"
 
 namespace gem5
 {
@@ -15,9 +16,9 @@ namespace gem5
 TreasureLRUStats::TreasureLRUStats(replacement_policy::TreasureLRU *parent)
     : statistics::Group(parent),
       ADD_STAT(crossDomainEvictions, statistics::units::Count::get(),
-               "Valid LLC evictions caused by a different requestor"),
+               "Valid LLC evictions caused by a different CPU domain"),
       ADD_STAT(sameDomainEvictions, statistics::units::Count::get(),
-               "Valid LLC evictions caused by the same requestor"),
+               "Valid LLC evictions caused by the same CPU domain"),
       ADD_STAT(bufferInsertions, statistics::units::Count::get(),
                "Cross-domain victims inserted into the shadow buffer"),
       ADD_STAT(bufferOverwrites, statistics::units::Count::get(),
@@ -27,7 +28,11 @@ TreasureLRUStats::TreasureLRUStats(replacement_policy::TreasureLRU *parent)
       ADD_STAT(candidateHits, statistics::units::Count::get(),
                "Same-domain shadow-buffer tag matches; not served as hits"),
       ADD_STAT(otherDomainMatches, statistics::units::Count::get(),
-               "Shadow-buffer tags owned by a different requestor")
+               "Shadow-buffer tags owned by a different CPU domain"),
+      ADD_STAT(unknownDomainEvictions, statistics::units::Count::get(),
+               "Victims not classified because owner or requester is unknown"),
+      ADD_STAT(unknownDomainMissChecks, statistics::units::Count::get(),
+               "Demand miss checks with an unknown CPU domain")
 {
 }
 
@@ -35,10 +40,22 @@ namespace replacement_policy
 {
 
 TreasureLRU::TreasureLRU(const Params& params)
-    : Base(params), blockSize(params.block_size), policyStats(this)
+    : Base(params), blockSize(params.block_size), system(params.system),
+      domainPrefixes(params.domain_prefixes), policyStats(this)
 {
     fatal_if(blockSize == 0 || (blockSize & (blockSize - 1)) != 0,
              "TreasureLRU block_size must be a non-zero power of two");
+    fatal_if(domainPrefixes.empty(),
+             "TreasureLRU requires explicit CPU domain prefixes");
+}
+
+std::uint32_t
+TreasureLRU::domainFor(const PacketPtr pkt) const
+{
+    if (pkt->req->requestorId() == Request::invldRequestorId)
+        return UnknownTreasureDomain;
+    return treasureDomainForName(
+        system->getRequestorName(pkt->req->requestorId()), domainPrefixes);
 }
 
 Addr
@@ -63,7 +80,7 @@ TreasureLRU::invalidate(
     if (!data->pendingEviction) {
         data->hasLine = false;
         data->blockAddress = 0;
-        data->owner = Request::invldRequestorId;
+        data->owner = UnknownTreasureDomain;
     }
 }
 
@@ -101,8 +118,11 @@ TreasureLRU::reset(
     auto data = std::static_pointer_cast<TreasureReplData>(replacement_data);
 
     if (data->pendingEviction && data->hasLine) {
-        const auto requester = pkt->req->requestorId();
-        if (data->owner != requester) {
+        const auto requester = domainFor(pkt);
+        if (data->owner == UnknownTreasureDomain ||
+            requester == UnknownTreasureDomain) {
+            ++policyStats.unknownDomainEvictions;
+        } else if (data->owner != requester) {
             ++policyStats.crossDomainEvictions;
             const auto result = buffer.insert(data->blockAddress, data->owner);
             policyStats.bufferInsertions += result.inserted;
@@ -115,7 +135,7 @@ TreasureLRU::reset(
     const Addr new_address = alignAddress(pkt->getAddr());
     eraseBufferedBlock(new_address);
     data->blockAddress = new_address;
-    data->owner = pkt->req->requestorId();
+    data->owner = domainFor(pkt);
     data->hasLine = true;
     data->pendingEviction = false;
     data->lastTouchTick = curTick();
@@ -128,7 +148,11 @@ TreasureLRU::notifyMiss(const PacketPtr pkt)
         return;
 
     ++policyStats.demandMissChecks;
-    const auto requester = pkt->req->requestorId();
+    const auto requester = domainFor(pkt);
+    if (requester == UnknownTreasureDomain) {
+        ++policyStats.unknownDomainMissChecks;
+        return;
+    }
     switch (buffer.lookup(alignAddress(pkt->getAddr()), requester)) {
       case TreasureBuffer::Match::SameDomain:
         ++policyStats.candidateHits;

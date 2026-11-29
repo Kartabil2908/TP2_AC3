@@ -1,0 +1,13 @@
+suite,name,profile,threads,repetition,lru_ipc,treasure_ipc,ipc_delta,lru_miss_rate,treasure_miss_rate,miss_delta,miss_rate_delta,lru_seconds,treasure_seconds,time_delta
+Autoral,llc_resident,LLC-resident,2,1,1.605268,1.605268,0.0,0.0,0.0,,,5.99825e-05,5.99825e-05,0.0
+Autoral,llc_resident,LLC-resident,2,2,1.605268,1.605268,0.0,0.0,0.0,,,5.99825e-05,5.99825e-05,0.0
+Autoral,llc_resident,LLC-resident,2,3,1.605268,1.605268,0.0,0.0,0.0,,,5.99825e-05,5.99825e-05,0.0
+Autoral,sequential,memory-intensive sequential,2,1,0.3188805,0.3188805,0.0,1.0,1.0,0.0,0.0,0.0003766035,0.0003766035,0.0
+Autoral,sequential,memory-intensive sequential,2,2,0.3188805,0.3188805,0.0,1.0,1.0,0.0,0.0,0.0003766035,0.0003766035,0.0
+Autoral,sequential,memory-intensive sequential,2,3,0.3188805,0.3188805,0.0,1.0,1.0,0.0,0.0,0.0003766035,0.0003766035,0.0
+Autoral,strided,memory-intensive strided,2,1,0.337426,0.337426,0.0,1.0,1.0,0.0,0.0,0.0006058985,0.0006058985,0.0
+Autoral,strided,memory-intensive strided,2,2,0.337426,0.337426,0.0,1.0,1.0,0.0,0.0,0.0006058985,0.0006058985,0.0
+Autoral,strided,memory-intensive strided,2,3,0.337426,0.337426,0.0,1.0,1.0,0.0,0.0,0.0006058985,0.0006058985,0.0
+Autoral,controlled_collision,controlled physical LLC-set conflict,2,1,1.101314,1.101314,0.0,0.5969421427000073,0.5969421427000073,0.0,0.0,0.000136343,0.000136343,0.0
+Autoral,controlled_collision,controlled physical LLC-set conflict,2,2,1.101314,1.101314,0.0,0.5969421427000073,0.5969421427000073,0.0,0.0,0.000136343,0.000136343,0.0
+Autoral,controlled_collision,controlled physical LLC-set conflict,2,3,1.101314,1.101314,0.0,0.5969421427000073,0.5969421427000073,0.0,0.0,0.000136343,0.000136343,0.0

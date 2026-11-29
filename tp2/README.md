@@ -8,5 +8,16 @@ Esta seção contém a proposta, o microbenchmark, o overlay e os runners do TP2
 - [Documentação](<./documentacao/README.md>)
 - [Testes](<./tests/run_matrix_stride_tests.ps1>)
 
-O TP2 ainda depende de Linux/WSL, gem5 compilado e workloads externos
-SPEC/PARSEC. Os scripts existentes não inventam resultados sem essas execuções.
+Ubuntu 24.04 no WSL2 e os compiladores foram verificados em 29/11/2026.
+A suíte de microbenchmarks usa O3CPU durante aquecimento e ROI e mantém
+repetições pareadas. A configuração e a reprodução estão em
+`gem5/reproduce_microbenchmarks.sh` e `gem5/README.md`.
+
+O PARSEC foi obtido e compilado: x264 e freqmine, entrada simsmall, com
+12 janelas O3 pareadas aceitas e saídas validadas. x264 usa dois quadros de
+simsmall sem perdas; freqmine usa simsmall completo. Consulte
+[a preparação PARSEC](<./parsec/README.md>) e
+[o relatório](<./documentacao/resultados_parsec/relatorio_parsec.md>).
+
+SPEC ficou para uma etapa posterior. Resultados de instrumentação não devem
+ser apresentados como custo de proteção funcional.

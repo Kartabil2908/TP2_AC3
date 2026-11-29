@@ -2,99 +2,51 @@
 import argparse
 import csv
 import json
-import math
-import re
+import statistics
 import sys
 from pathlib import Path
 from typing import Dict, Iterable, Optional
-
-
-BEGIN_STATS = "---------- Begin Simulation Statistics ----------"
-END_STATS = "---------- End Simulation Statistics ----------"
-
-
-def parse_stats(path: Path) -> Dict[str, float]:
-    text = path.read_text(encoding="utf-8", errors="replace")
-    blocks = re.findall(
-        re.escape(BEGIN_STATS) + r"(.*?)" + re.escape(END_STATS),
-        text,
-        flags=re.DOTALL,
-    )
-    if not blocks:
-        raise RuntimeError(f"No complete statistics block found in {path}")
-    values = {}
-    for line in blocks[-1].splitlines():
-        fields = line.split()
-        if len(fields) < 2:
-            continue
-        try:
-            value = float(fields[1])
-        except ValueError:
-            continue
-        if math.isfinite(value):
-            values[fields[0]] = value
-    return values
+from stats_metrics import core_ipcs, measurements, parse_stats, percent_change
 
 
 def find_ipcs(stats: Dict[str, float]) -> float:
-    values = [value for key, value in stats.items() if key.startswith("system.cpu")
-              and key.endswith(".ipc")]
-    if not values:
-        raise RuntimeError("No CPU IPC statistics found")
+    values = list(core_ipcs(stats).values())
     return sum(values) / len(values)
-
-
-def measurements(stats: Dict[str, float]) -> Dict[str, float]:
-    required = (
-        "simSeconds",
-        "system.l2.overallAccesses::total",
-        "system.l2.overallMisses::total",
-    )
-    missing = [key for key in required if key not in stats]
-    if missing:
-        raise RuntimeError("Missing gem5 statistics: " + ", ".join(missing))
-    accesses = stats["system.l2.overallAccesses::total"]
-    misses = stats["system.l2.overallMisses::total"]
-    if accesses == 0:
-        raise RuntimeError("L2 access count is zero")
-    return {
-        "sim_seconds": stats["simSeconds"],
-        "ipc": find_ipcs(stats),
-        "l2_accesses": accesses,
-        "l2_misses": misses,
-        "l2_miss_rate": misses / accesses,
-    }
-
-
-def percent_change(baseline: float, measured: float) -> Optional[float]:
-    if baseline == 0:
-        return None
-    return (measured - baseline) * 100.0 / baseline
 
 
 def pair_runs(runs: Iterable[Dict[str, str]]) -> list:
     pairs = {}
     for run in runs:
-        key = (run["suite"], run["name"], run["profile"], str(run["threads"]))
-        pairs.setdefault(key, {})[run["policy"]] = run
+        key = (run["suite"], run["name"], run["profile"], str(run["threads"]), int(run.get("repetition", 1)))
+        if run["policy"] not in ("lru", "treasure_lru"):
+            raise RuntimeError("Unknown policy: " + run["policy"])
+        policies = pairs.setdefault(key, {})
+        if run["policy"] in policies:
+            raise RuntimeError(f"Duplicate policy run for {key}")
+        policies[run["policy"]] = run
     return list(pairs.items())
 
 
 def markdown_table(rows: Iterable[Dict[str, object]]) -> str:
     lines = [
-        "| Suite | Workload | Perfil | Threads | "
+        "| Suite | Workload | Perfil | Repeticao | CPUs/threads | "
         "IPC LRU | IPC Treasure | Δ IPC % | "
-        "Miss rate LRU | Miss rate Treasure | Δ misses % | "
+        "Miss rate LRU | Miss rate Treasure | Δ miss rate % | "
         "Tempo LRU (s) | Tempo Treasure (s) | Δ tempo % |",
-        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for row in rows:
+        row = dict(row)
+        row.setdefault("repetition", 1)
+        row.setdefault("miss_rate_delta", percent_change(row["lru_miss_rate"], row["treasure_miss_rate"]))
+        for metric in ("ipc_delta", "miss_rate_delta", "time_delta"):
+            row[metric] = "N/A" if row[metric] is None else f"{row[metric]:.2f}"
         lines.append(
-            "| {suite} | {name} | {profile} | {threads} | "
-            "{lru_ipc:.6f} | {treasure_ipc:.6f} | {ipc_delta:.2f} | "
+            "| {suite} | {name} | {profile} | {repetition} | {threads} | "
+            "{lru_ipc:.6f} | {treasure_ipc:.6f} | {ipc_delta} | "
             "{lru_miss_rate:.6f} | {treasure_miss_rate:.6f} | "
-            "{miss_delta:.2f} | {lru_seconds:.6f} | "
-            "{treasure_seconds:.6f} | {time_delta:.2f} |".format(**row)
+            "{miss_rate_delta} | {lru_seconds:.9f} | "
+            "{treasure_seconds:.9f} | {time_delta} |".format(**row)
         )
     return "\n".join(lines)
 
@@ -117,16 +69,20 @@ def main() -> int:
     for key, policies in pair_runs(runs):
         if "lru" not in policies or "treasure_lru" not in policies:
             raise RuntimeError(f"Missing policy pair for {key}")
-        lru_stats = parse_stats(Path(policies["lru"]["stats"]))
-        treasure_stats = parse_stats(Path(policies["treasure_lru"]["stats"]))
+        def stats_path(policy):
+            path = Path(policies[policy]["stats"])
+            return path if path.is_absolute() else args.runs_json.resolve().parent / path
+        lru_stats = parse_stats(stats_path("lru"))
+        treasure_stats = parse_stats(stats_path("treasure_lru"))
         lru = measurements(lru_stats)
         treasure = measurements(treasure_stats)
-        suite, name, profile, threads = key
+        suite, name, profile, threads, repetition = key
         row = {
             "suite": suite,
             "name": name,
             "profile": profile,
             "threads": int(threads),
+            "repetition": repetition,
             "lru_ipc": lru["ipc"],
             "treasure_ipc": treasure["ipc"],
             "ipc_delta": percent_change(lru["ipc"], treasure["ipc"]),
@@ -135,6 +91,7 @@ def main() -> int:
             "miss_delta": percent_change(
                 lru["l2_misses"], treasure["l2_misses"]
             ),
+            "miss_rate_delta": percent_change(lru["l2_miss_rate"], treasure["l2_miss_rate"]),
             "lru_seconds": lru["sim_seconds"],
             "treasure_seconds": treasure["sim_seconds"],
             "time_delta": percent_change(
@@ -147,15 +104,29 @@ def main() -> int:
             "name": name,
             "profile": profile,
             "threads": int(threads),
+            "repetition": repetition,
             "lru": lru,
             "treasure_lru": treasure,
         })
 
+    grouped = {}
+    for row in measured_rows:
+        grouped.setdefault((row["suite"], row["name"], row["profile"], row["threads"]), []).append(row)
+    aggregates = []
+    for key, group in grouped.items():
+        aggregate = dict(zip(("suite", "name", "profile", "threads"), key))
+        aggregate["repetitions"] = len(group)
+        for metric in ("lru_ipc", "treasure_ipc", "lru_miss_rate", "treasure_miss_rate", "lru_seconds", "treasure_seconds"):
+            values = [row[metric] for row in group]
+            aggregate[metric + "_mean"] = statistics.mean(values)
+            aggregate[metric + "_stdev"] = statistics.stdev(values) if len(values) > 1 else None
+        aggregates.append(aggregate)
     summary = {
         "source_runs": str(args.runs_json.resolve()),
         "formula": "(Treasure-LRU - LRU) / LRU * 100",
         "rows": measured_rows,
         "raw": raw_pairs,
+        "aggregates": aggregates,
     }
     (output_dir / "summary.json").write_text(
         json.dumps(summary, indent=2) + "\n",
@@ -163,9 +134,9 @@ def main() -> int:
     )
 
     fieldnames = [
-        "suite", "name", "profile", "threads",
+        "suite", "name", "profile", "threads", "repetition",
         "lru_ipc", "treasure_ipc", "ipc_delta",
-        "lru_miss_rate", "treasure_miss_rate", "miss_delta",
+        "lru_miss_rate", "treasure_miss_rate", "miss_delta", "miss_rate_delta",
         "lru_seconds", "treasure_seconds", "time_delta",
     ]
     with (output_dir / "results.csv").open(
@@ -179,6 +150,8 @@ def main() -> int:
         "# Resultados do TP2\n\n"
         "Os dados abaixo são derivados exclusivamente de estatísticas gem5 "
         "reais. Nenhum valor deste arquivo foi estimado ou sintetizado.\n\n"
+        "Cada linha corresponde a uma repeticao pareada. N/A indica que a "
+        "variacao percentual tem denominador zero.\n\n"
         + markdown_table(measured_rows)
         + "\n",
         encoding="utf-8",

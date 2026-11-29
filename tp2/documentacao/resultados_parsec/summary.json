@@ -1,0 +1,440 @@
+{
+  "aggregates": [
+    {
+      "workload": "freqmine",
+      "policy": "lru",
+      "repetitions": 3,
+      "ipc_aggregate_mean": 0.5619964464122144,
+      "ipc_aggregate_stddev": 0.0,
+      "ipc_per_provisioned_core_mean": 0.1404991116030536,
+      "ipc_per_provisioned_core_stddev": 0.0,
+      "l2_accesses_mean": 10921.0,
+      "l2_accesses_stddev": 0.0,
+      "l2_misses_mean": 10916.0,
+      "l2_misses_stddev": 0.0,
+      "l2_miss_rate_mean": 0.9995421664682721,
+      "l2_miss_rate_stddev": 0.0,
+      "sim_seconds_mean": 0.0005343895,
+      "sim_seconds_stddev": 0.0
+    },
+    {
+      "workload": "freqmine",
+      "policy": "treasure_lru",
+      "repetitions": 3,
+      "ipc_aggregate_mean": 0.5619964464122144,
+      "ipc_aggregate_stddev": 0.0,
+      "ipc_per_provisioned_core_mean": 0.1404991116030536,
+      "ipc_per_provisioned_core_stddev": 0.0,
+      "l2_accesses_mean": 10921.0,
+      "l2_accesses_stddev": 0.0,
+      "l2_misses_mean": 10916.0,
+      "l2_misses_stddev": 0.0,
+      "l2_miss_rate_mean": 0.9995421664682721,
+      "l2_miss_rate_stddev": 0.0,
+      "sim_seconds_mean": 0.0005343895,
+      "sim_seconds_stddev": 0.0
+    },
+    {
+      "workload": "x264",
+      "policy": "lru",
+      "repetitions": 3,
+      "ipc_aggregate_mean": 3.289900404791016,
+      "ipc_aggregate_stddev": 0.0,
+      "ipc_per_provisioned_core_mean": 0.822475101197754,
+      "ipc_per_provisioned_core_stddev": 0.0,
+      "l2_accesses_mean": 1033.0,
+      "l2_accesses_stddev": 0.0,
+      "l2_misses_mean": 119.0,
+      "l2_misses_stddev": 0.0,
+      "l2_miss_rate_mean": 0.11519845111326234,
+      "l2_miss_rate_stddev": 0.0,
+      "sim_seconds_mean": 8.4241e-05,
+      "sim_seconds_stddev": 0.0
+    },
+    {
+      "workload": "x264",
+      "policy": "treasure_lru",
+      "repetitions": 3,
+      "ipc_aggregate_mean": 3.289900404791016,
+      "ipc_aggregate_stddev": 0.0,
+      "ipc_per_provisioned_core_mean": 0.822475101197754,
+      "ipc_per_provisioned_core_stddev": 0.0,
+      "l2_accesses_mean": 1033.0,
+      "l2_accesses_stddev": 0.0,
+      "l2_misses_mean": 119.0,
+      "l2_misses_stddev": 0.0,
+      "l2_miss_rate_mean": 0.11519845111326234,
+      "l2_miss_rate_stddev": 0.0,
+      "sim_seconds_mean": 8.4241e-05,
+      "sim_seconds_stddev": 0.0
+    }
+  ],
+  "runs": [
+    {
+      "suite": "PARSEC 3.0",
+      "name": "freqmine",
+      "input_size": "simsmall",
+      "threads": 2,
+      "cores": 4,
+      "repetition": 1,
+      "policy": "lru",
+      "directory": "freqmine/rep1/lru",
+      "measurements": {
+        "sim_seconds": 0.0005343895,
+        "ipc": 0.28099799999999997,
+        "l2_accesses": 10921.0,
+        "l2_misses": 10916.0,
+        "l2_miss_rate": 0.9995421664682721,
+        "ipc_aggregate": 0.5619964464122144,
+        "ipc_per_provisioned_core": 0.1404991116030536,
+        "instructions_per_core": [
+          300650,
+          300000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "suite": "PARSEC 3.0",
+      "name": "freqmine",
+      "input_size": "simsmall",
+      "threads": 2,
+      "cores": 4,
+      "repetition": 1,
+      "policy": "treasure_lru",
+      "directory": "freqmine/rep1/treasure_lru",
+      "measurements": {
+        "sim_seconds": 0.0005343895,
+        "ipc": 0.28099799999999997,
+        "l2_accesses": 10921.0,
+        "l2_misses": 10916.0,
+        "l2_miss_rate": 0.9995421664682721,
+        "ipc_aggregate": 0.5619964464122144,
+        "ipc_per_provisioned_core": 0.1404991116030536,
+        "instructions_per_core": [
+          300650,
+          300000,
+          0,
+          0
+        ],
+        "treasure_counters": {
+          "crossDomainEvictions": 5446.0,
+          "sameDomainEvictions": 5466.0,
+          "bufferInsertions": 5446.0,
+          "bufferOverwrites": 5446.0,
+          "demandMissChecks": 10916.0,
+          "candidateHits": 0.0,
+          "otherDomainMatches": 0.0,
+          "unknownDomainEvictions": 4.0,
+          "unknownDomainMissChecks": 0.0
+        }
+      }
+    },
+    {
+      "suite": "PARSEC 3.0",
+      "name": "freqmine",
+      "input_size": "simsmall",
+      "threads": 2,
+      "cores": 4,
+      "repetition": 2,
+      "policy": "lru",
+      "directory": "freqmine/rep2/lru",
+      "measurements": {
+        "sim_seconds": 0.0005343895,
+        "ipc": 0.28099799999999997,
+        "l2_accesses": 10921.0,
+        "l2_misses": 10916.0,
+        "l2_miss_rate": 0.9995421664682721,
+        "ipc_aggregate": 0.5619964464122144,
+        "ipc_per_provisioned_core": 0.1404991116030536,
+        "instructions_per_core": [
+          300650,
+          300000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "suite": "PARSEC 3.0",
+      "name": "freqmine",
+      "input_size": "simsmall",
+      "threads": 2,
+      "cores": 4,
+      "repetition": 2,
+      "policy": "treasure_lru",
+      "directory": "freqmine/rep2/treasure_lru",
+      "measurements": {
+        "sim_seconds": 0.0005343895,
+        "ipc": 0.28099799999999997,
+        "l2_accesses": 10921.0,
+        "l2_misses": 10916.0,
+        "l2_miss_rate": 0.9995421664682721,
+        "ipc_aggregate": 0.5619964464122144,
+        "ipc_per_provisioned_core": 0.1404991116030536,
+        "instructions_per_core": [
+          300650,
+          300000,
+          0,
+          0
+        ],
+        "treasure_counters": {
+          "crossDomainEvictions": 5446.0,
+          "sameDomainEvictions": 5466.0,
+          "bufferInsertions": 5446.0,
+          "bufferOverwrites": 5446.0,
+          "demandMissChecks": 10916.0,
+          "candidateHits": 0.0,
+          "otherDomainMatches": 0.0,
+          "unknownDomainEvictions": 4.0,
+          "unknownDomainMissChecks": 0.0
+        }
+      }
+    },
+    {
+      "suite": "PARSEC 3.0",
+      "name": "freqmine",
+      "input_size": "simsmall",
+      "threads": 2,
+      "cores": 4,
+      "repetition": 3,
+      "policy": "lru",
+      "directory": "freqmine/rep3/lru",
+      "measurements": {
+        "sim_seconds": 0.0005343895,
+        "ipc": 0.28099799999999997,
+        "l2_accesses": 10921.0,
+        "l2_misses": 10916.0,
+        "l2_miss_rate": 0.9995421664682721,
+        "ipc_aggregate": 0.5619964464122144,
+        "ipc_per_provisioned_core": 0.1404991116030536,
+        "instructions_per_core": [
+          300650,
+          300000,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "suite": "PARSEC 3.0",
+      "name": "freqmine",
+      "input_size": "simsmall",
+      "threads": 2,
+      "cores": 4,
+      "repetition": 3,
+      "policy": "treasure_lru",
+      "directory": "freqmine/rep3/treasure_lru",
+      "measurements": {
+        "sim_seconds": 0.0005343895,
+        "ipc": 0.28099799999999997,
+        "l2_accesses": 10921.0,
+        "l2_misses": 10916.0,
+        "l2_miss_rate": 0.9995421664682721,
+        "ipc_aggregate": 0.5619964464122144,
+        "ipc_per_provisioned_core": 0.1404991116030536,
+        "instructions_per_core": [
+          300650,
+          300000,
+          0,
+          0
+        ],
+        "treasure_counters": {
+          "crossDomainEvictions": 5446.0,
+          "sameDomainEvictions": 5466.0,
+          "bufferInsertions": 5446.0,
+          "bufferOverwrites": 5446.0,
+          "demandMissChecks": 10916.0,
+          "candidateHits": 0.0,
+          "otherDomainMatches": 0.0,
+          "unknownDomainEvictions": 4.0,
+          "unknownDomainMissChecks": 0.0
+        }
+      }
+    },
+    {
+      "suite": "PARSEC 3.0",
+      "name": "x264",
+      "input_size": "simsmall, first 2 frames, lossless QP=0",
+      "threads": 2,
+      "cores": 4,
+      "repetition": 1,
+      "policy": "lru",
+      "directory": "x264/rep1/lru",
+      "measurements": {
+        "sim_seconds": 8.4241e-05,
+        "ipc": 1.6449505,
+        "l2_accesses": 1033.0,
+        "l2_misses": 119.0,
+        "l2_miss_rate": 0.11519845111326234,
+        "ipc_aggregate": 3.289900404791016,
+        "ipc_per_provisioned_core": 0.822475101197754,
+        "instructions_per_core": [
+          0,
+          300000,
+          254289,
+          0
+        ]
+      }
+    },
+    {
+      "suite": "PARSEC 3.0",
+      "name": "x264",
+      "input_size": "simsmall, first 2 frames, lossless QP=0",
+      "threads": 2,
+      "cores": 4,
+      "repetition": 1,
+      "policy": "treasure_lru",
+      "directory": "x264/rep1/treasure_lru",
+      "measurements": {
+        "sim_seconds": 8.4241e-05,
+        "ipc": 1.6449505,
+        "l2_accesses": 1033.0,
+        "l2_misses": 119.0,
+        "l2_miss_rate": 0.11519845111326234,
+        "ipc_aggregate": 3.289900404791016,
+        "ipc_per_provisioned_core": 0.822475101197754,
+        "instructions_per_core": [
+          0,
+          300000,
+          254289,
+          0
+        ],
+        "treasure_counters": {
+          "crossDomainEvictions": 119.0,
+          "sameDomainEvictions": 0.0,
+          "bufferInsertions": 119.0,
+          "bufferOverwrites": 119.0,
+          "demandMissChecks": 119.0,
+          "candidateHits": 0.0,
+          "otherDomainMatches": 0.0,
+          "unknownDomainEvictions": 0.0,
+          "unknownDomainMissChecks": 0.0
+        }
+      }
+    },
+    {
+      "suite": "PARSEC 3.0",
+      "name": "x264",
+      "input_size": "simsmall, first 2 frames, lossless QP=0",
+      "threads": 2,
+      "cores": 4,
+      "repetition": 2,
+      "policy": "lru",
+      "directory": "x264/rep2/lru",
+      "measurements": {
+        "sim_seconds": 8.4241e-05,
+        "ipc": 1.6449505,
+        "l2_accesses": 1033.0,
+        "l2_misses": 119.0,
+        "l2_miss_rate": 0.11519845111326234,
+        "ipc_aggregate": 3.289900404791016,
+        "ipc_per_provisioned_core": 0.822475101197754,
+        "instructions_per_core": [
+          0,
+          300000,
+          254289,
+          0
+        ]
+      }
+    },
+    {
+      "suite": "PARSEC 3.0",
+      "name": "x264",
+      "input_size": "simsmall, first 2 frames, lossless QP=0",
+      "threads": 2,
+      "cores": 4,
+      "repetition": 2,
+      "policy": "treasure_lru",
+      "directory": "x264/rep2/treasure_lru",
+      "measurements": {
+        "sim_seconds": 8.4241e-05,
+        "ipc": 1.6449505,
+        "l2_accesses": 1033.0,
+        "l2_misses": 119.0,
+        "l2_miss_rate": 0.11519845111326234,
+        "ipc_aggregate": 3.289900404791016,
+        "ipc_per_provisioned_core": 0.822475101197754,
+        "instructions_per_core": [
+          0,
+          300000,
+          254289,
+          0
+        ],
+        "treasure_counters": {
+          "crossDomainEvictions": 119.0,
+          "sameDomainEvictions": 0.0,
+          "bufferInsertions": 119.0,
+          "bufferOverwrites": 119.0,
+          "demandMissChecks": 119.0,
+          "candidateHits": 0.0,
+          "otherDomainMatches": 0.0,
+          "unknownDomainEvictions": 0.0,
+          "unknownDomainMissChecks": 0.0
+        }
+      }
+    },
+    {
+      "suite": "PARSEC 3.0",
+      "name": "x264",
+      "input_size": "simsmall, first 2 frames, lossless QP=0",
+      "threads": 2,
+      "cores": 4,
+      "repetition": 3,
+      "policy": "lru",
+      "directory": "x264/rep3/lru",
+      "measurements": {
+        "sim_seconds": 8.4241e-05,
+        "ipc": 1.6449505,
+        "l2_accesses": 1033.0,
+        "l2_misses": 119.0,
+        "l2_miss_rate": 0.11519845111326234,
+        "ipc_aggregate": 3.289900404791016,
+        "ipc_per_provisioned_core": 0.822475101197754,
+        "instructions_per_core": [
+          0,
+          300000,
+          254289,
+          0
+        ]
+      }
+    },
+    {
+      "suite": "PARSEC 3.0",
+      "name": "x264",
+      "input_size": "simsmall, first 2 frames, lossless QP=0",
+      "threads": 2,
+      "cores": 4,
+      "repetition": 3,
+      "policy": "treasure_lru",
+      "directory": "x264/rep3/treasure_lru",
+      "measurements": {
+        "sim_seconds": 8.4241e-05,
+        "ipc": 1.6449505,
+        "l2_accesses": 1033.0,
+        "l2_misses": 119.0,
+        "l2_miss_rate": 0.11519845111326234,
+        "ipc_aggregate": 3.289900404791016,
+        "ipc_per_provisioned_core": 0.822475101197754,
+        "instructions_per_core": [
+          0,
+          300000,
+          254289,
+          0
+        ],
+        "treasure_counters": {
+          "crossDomainEvictions": 119.0,
+          "sameDomainEvictions": 0.0,
+          "bufferInsertions": 119.0,
+          "bufferOverwrites": 119.0,
+          "demandMissChecks": 119.0,
+          "candidateHits": 0.0,
+          "otherDomainMatches": 0.0,
+          "unknownDomainEvictions": 0.0,
+          "unknownDomainMissChecks": 0.0
+        }
+      }
+    }
+  ]
+}

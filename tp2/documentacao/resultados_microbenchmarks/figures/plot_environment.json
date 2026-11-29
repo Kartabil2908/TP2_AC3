@@ -1,0 +1,6 @@
+{
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "summary_sha256": "38df9f1c04634196a8ed1a6fcd02f5c1bd3fc17d1ec7011c359cd833b05dfb99",
+  "error_bars": "sample standard deviation of measured repetitions"
+}
