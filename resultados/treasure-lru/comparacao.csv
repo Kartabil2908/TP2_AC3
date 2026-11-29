@@ -1,0 +1,5 @@
+scenario,policy,instructions,cycles,ipc,llc_accesses,llc_hits,llc_misses,llc_merges,capacity,occupancy,insertions,overwrites,demand_miss_checks,candidate_hits,other_domain_matches
+stress,lru,10000,1161426,0.00861,9688,0,9688,0,,,,,,,
+stress,treasure,10000,1161426,0.00861,9688,0,9688,0,16,3,10173,7,10167,10162,0
+base,lru,5000000,2692632,1.857,848,0,848,0,,,,,,,
+base,treasure,5000000,2692632,1.857,848,0,848,0,16,0,0,0,1817,0,0

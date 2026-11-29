@@ -1,0 +1,140 @@
+{
+  "manifest": {
+    "revision": "410cee62d9c429c043ea611325ce00e6c303be2a",
+    "original_sha256": {
+      "champsim_config.json": "34ecaffaf022890b850729c606bca1d909cc09d70d51a7dead92bfe8fb741217",
+      "replacement/lru/lru.h": "ce6815cd0022f623d37f22fe76dcec0b208822ed0e5c3578d400fe3cb605f6f6",
+      "replacement/lru/lru.cc": "c677f7497440b0914417125411116e8d529f70dd4b8b66f697cac18727cbfe65"
+    },
+    "generated_sha256": {
+      "replacement/treasure_lru/treasure_buffer.h": "4cec5e6fcb755e47c4a9bb5972f5d3d7ace9bca792b7a5e715e3b2622df8c14e",
+      "replacement/treasure_lru/treasure_lru.cc": "f246ed2fca9b44e8b899c0a9b8918e35e5e811613e71a5a97530cc31ed2fe0f6",
+      "replacement/treasure_lru/treasure_lru.h": "1703dc085e8b320c6e192fbda9bf7b083a96526cfe0dee222a49d7c1259bda35",
+      "treasure_test_configs/lru_base.json": "6e1b33c1156307a1c6670f604f3d61bc6a54a9261fb8a823d1627655fd72145a",
+      "treasure_test_configs/treasure_base.json": "d4b004d4d6aa7fa6fb3188209a9caa91978f4e1d4f9e5489cd21b067f942d4f1",
+      "treasure_test_configs/lru_stress.json": "d7b595d2c3d99e9741f59451bc86db91ca2d7ffe5a127e3c555a64a7f41cbeca",
+      "treasure_test_configs/treasure_stress.json": "c2db0132fa914595824d44f8163725abe20df8b876a3306a37066e0859e21f43"
+    },
+    "scope": "statistical PoC; CPU index is a simplified domain ID; counters include warmup"
+  },
+  "runs": [
+    {
+      "scenario": "stress",
+      "policy": "lru",
+      "command": [
+        "/home/gogota/ChampSim/bin/champsim_lru_stress",
+        "--warmup-instructions",
+        "1000",
+        "--simulation-instructions",
+        "10000",
+        "/home/gogota/ChampSim/resultados_treasure/20261005-195711-798822/alternancia.champsimtrace.xz"
+      ],
+      "trace_sha256": "447ef6c0e2ff0de1744c0c18bfc6857d867fb11905c08cd14fa21d9c739ec021",
+      "binary_sha256": "b953b65e50d3b1242e46b61b9d8307cb922eaaf37dd00011f1e0e6360e5ddb45",
+      "log": "logs/lru_stress.txt",
+      "stats": {
+        "instructions": 10000,
+        "cycles": 1161426,
+        "ipc": 0.00861,
+        "llc_accesses": 9688,
+        "llc_hits": 0,
+        "llc_misses": 9688,
+        "llc_merges": 0
+      }
+    },
+    {
+      "scenario": "stress",
+      "policy": "treasure",
+      "command": [
+        "/home/gogota/ChampSim/bin/champsim_treasure_stress",
+        "--warmup-instructions",
+        "1000",
+        "--simulation-instructions",
+        "10000",
+        "/home/gogota/ChampSim/resultados_treasure/20261005-195711-798822/alternancia.champsimtrace.xz"
+      ],
+      "trace_sha256": "447ef6c0e2ff0de1744c0c18bfc6857d867fb11905c08cd14fa21d9c739ec021",
+      "binary_sha256": "53ac018b42b1c72aa0b89ca32854eb1fde3c97171e84e77e441f8fff3d67d92f",
+      "log": "logs/treasure_stress.txt",
+      "stats": {
+        "instructions": 10000,
+        "cycles": 1161426,
+        "ipc": 0.00861,
+        "llc_accesses": 9688,
+        "llc_hits": 0,
+        "llc_misses": 9688,
+        "llc_merges": 0,
+        "capacity": 16,
+        "occupancy": 3,
+        "insertions": 10173,
+        "overwrites": 7,
+        "demand_miss_checks": 10167,
+        "candidate_hits": 10162,
+        "other_domain_matches": 0
+      }
+    },
+    {
+      "scenario": "base",
+      "policy": "lru",
+      "command": [
+        "/home/gogota/ChampSim/bin/champsim_lru_base",
+        "--warmup-instructions",
+        "1000000",
+        "--simulation-instructions",
+        "5000000",
+        "/home/gogota/ChampSim/traces/600.perlbench_s-210B.champsimtrace.xz"
+      ],
+      "trace_sha256": "ac576730cff4f13d70384dff1939da83250bc0e3de1d9d994fdc637fd1b7cf4d",
+      "binary_sha256": "48f814c01d46273e57c0b25336cf0c77268422a72d1c2e6ce0b7efb701913ad6",
+      "log": "logs/lru_base.txt",
+      "stats": {
+        "instructions": 5000000,
+        "cycles": 2692632,
+        "ipc": 1.857,
+        "llc_accesses": 848,
+        "llc_hits": 0,
+        "llc_misses": 848,
+        "llc_merges": 0
+      }
+    },
+    {
+      "scenario": "base",
+      "policy": "treasure",
+      "command": [
+        "/home/gogota/ChampSim/bin/champsim_treasure_base",
+        "--warmup-instructions",
+        "1000000",
+        "--simulation-instructions",
+        "5000000",
+        "/home/gogota/ChampSim/traces/600.perlbench_s-210B.champsimtrace.xz"
+      ],
+      "trace_sha256": "ac576730cff4f13d70384dff1939da83250bc0e3de1d9d994fdc637fd1b7cf4d",
+      "binary_sha256": "9f59a8abacb1bfd8376bc602975c369fa0f6ea215abe162047dd22d0a6e643fb",
+      "log": "logs/treasure_base.txt",
+      "stats": {
+        "instructions": 5000000,
+        "cycles": 2692632,
+        "ipc": 1.857,
+        "llc_accesses": 848,
+        "llc_hits": 0,
+        "llc_misses": 848,
+        "llc_merges": 0,
+        "capacity": 16,
+        "occupancy": 0,
+        "insertions": 0,
+        "overwrites": 0,
+        "demand_miss_checks": 1817,
+        "candidate_hits": 0,
+        "other_domain_matches": 0
+      }
+    }
+  ],
+  "limitations": [
+    "PoC estatistica: candidatos nao viram hits efetivos e nao alteram latencia ou DRAM.",
+    "Contadores Treasure incluem warmup e simulacao; estatisticas CPU/LLC sao da fase medida.",
+    "demand_miss_checks conta consultas LOAD/RFO, incluindo novas tentativas sob pressao de filas.",
+    "CPU_ID e um dominio simplificado. Um nucleo nao demonstra isolamento entre processos ou resistencia a ataques.",
+    "A associacao de dominio e o nucleo que preencheu o bloco. Compartilhamento e coerencia nao sao modelados.",
+    "stress usa caches reduzidas para diagnostico; nao representa desempenho da configuracao original."
+  ]
+}

@@ -1,0 +1,11 @@
+PASS 1: buffer inicialmente vazio
+PASS 2: bloco de endereco zero pode ser armazenado
+PASS 3: outro dominio nao gera candidato
+PASS 4: endereco ausente nao gera candidato
+PASS 5: duplicata nao ocupa outra entrada
+PASS 6: capacidade de 16 entradas
+PASS 7: 17a insercao remove a primeira, mesmo apos consulta
+PASS 8: FIFO funciona apos varias voltas
+PASS 9: refill remove entradas obsoletas de todos os dominios
+PASS 10: cada instancia tem seu proprio buffer
+TODOS OS 10 TESTES DO BUFFER PASSARAM
