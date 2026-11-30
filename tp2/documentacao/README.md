@@ -2,7 +2,6 @@
 
 ## Estado e planejamento
 
-- [Estado atual e plano de conclusão](<./RELATORIO_FALTANTES_E_PLANO_TP2.md>)
 - [Lista de verificação de execução](<./TP2_CHECKLIST.md>)
 - [Modelo do relatório](<./TP2_RELATORIO_TEMPLATE.md>)
 

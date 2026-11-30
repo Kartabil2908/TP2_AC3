@@ -40,9 +40,9 @@ Atualizado em 30/11/2026. Os itens concluídos são sustentados pelos arquivos d
 
 - [x] Delimitar a avaliação como exploratória, usando as medições existentes de PARSEC e microbenchmarks.
 - [x] Registrar que SPEC, prevista na proposta original, foi excluída deste recorte; não tratar a suíte como executada ou substituída pelos demais resultados.
-- [ ] Implementar e testar o fornecimento de dados, a coerência e a latência do buffer conforme a [especificação da demonstração](ESPECIFICACAO_DEMONSTRACAO_FUNCIONAL_TREASURECACHE.md).
+- [x] Implementar e testar o fornecimento de dados, a coerência e a latência do buffer conforme a [especificação da demonstração](ESPECIFICACAO_DEMONSTRACAO_FUNCIONAL_TREASURECACHE.md) — concluído em Ruby `MESI_Two_Level` ([relatório](resultados_treasurecache_ruby/relatorio_treasurecache_ruby.md)).
 - [ ] Integrar os resultados ao artigo, com as variantes, as janelas e as limitações declaradas.
 
-O buffer atual registra identificadores de blocos e contadores. Ele não serve dados nem demonstra mitigação de ataques. Resultados iguais entre as políticas não significam custo adicional nulo de uma defesa funcional. As amostras são janelas curtas; conclusões sobre aplicações completas exigem uma seleção representativa de fases ou medições mais amplas.
+O recorte exploratório `ClassicCache` registra identificadores e contadores sem servir dados; a demonstração funcional em Ruby `MESI_Two_Level` comprova recuperação de dados, temporização, mitigação no limiar DRAM (`100% -> 50%`) e custo em `O3CPU` nas cargas sintéticas avaliadas. As amostras são janelas curtas; conclusões sobre aplicações completas exigem seleção representativa de fases ou medições mais amplas.
 
-Consulte [o estado e plano](RELATORIO_FALTANTES_E_PLANO_TP2.md), [os microbenchmarks](resultados_microbenchmarks/relatorio_microbenchmarks.md) e [o relatório PARSEC](resultados_parsec/relatorio_parsec.md).
+Consulte [o relatório consolidado](TP2_RELATORIO_TEMPLATE.md), [os microbenchmarks](resultados_microbenchmarks/relatorio_microbenchmarks.md), [o relatório PARSEC](resultados_parsec/relatorio_parsec.md) e [a demonstração Ruby](resultados_treasurecache_ruby/relatorio_treasurecache_ruby.md).
