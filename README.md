@@ -48,7 +48,7 @@ Treasure-LRU com O3CPU, caches privadas L1, LLC L2 compartilhada e modo SE.
 - [Reprodução PARSEC](<./tp2/parsec/README.md>)
 - [Microbenchmark C](<./tp2/benchmarks/matrix_stride.c>)
 - [Lista de verificação do TP2](<./tp2/documentacao/TP2_CHECKLIST.md>)
-- [Modelo do relatório](<./tp2/documentacao/TP2_RELATORIO_TEMPLATE.md>)
+- [Relatório consolidado do TP2](<./tp2/documentacao/RELATORIO_CONSOLIDADO_TP2.md>)
 - [Estado atual e plano de conclusão](<./tp2/documentacao/RELATORIO_FALTANTES_E_PLANO_TP2.md>)
 - [Comparativo TP1–TP2](<./tp2/documentacao/RELATORIO_COMPARATIVO_TP1_TP2.md>)
 - [Especificação da demonstração funcional](<./tp2/documentacao/ESPECIFICACAO_DEMONSTRACAO_FUNCIONAL_TREASURECACHE.md>)

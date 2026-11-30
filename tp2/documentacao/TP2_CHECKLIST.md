@@ -45,4 +45,4 @@ Atualizado em 30/11/2026. Os itens concluídos são sustentados pelos arquivos d
 
 O recorte exploratório `ClassicCache` registra identificadores e contadores sem servir dados; a demonstração funcional em Ruby `MESI_Two_Level` comprova recuperação de dados, temporização, mitigação no limiar DRAM (`100% -> 50%`) e custo em `O3CPU` nas cargas sintéticas avaliadas. As amostras são janelas curtas; conclusões sobre aplicações completas exigem seleção representativa de fases ou medições mais amplas.
 
-Consulte [o relatório consolidado](TP2_RELATORIO_TEMPLATE.md), [os microbenchmarks](resultados_microbenchmarks/relatorio_microbenchmarks.md), [o relatório PARSEC](resultados_parsec/relatorio_parsec.md) e [a demonstração Ruby](resultados_treasurecache_ruby/relatorio_treasurecache_ruby.md).
+Consulte [o relatório consolidado](RELATORIO_CONSOLIDADO_TP2.md), [os microbenchmarks](resultados_microbenchmarks/relatorio_microbenchmarks.md), [o relatório PARSEC](resultados_parsec/relatorio_parsec.md) e [a demonstração Ruby](resultados_treasurecache_ruby/relatorio_treasurecache_ruby.md).

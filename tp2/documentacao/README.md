@@ -3,7 +3,7 @@
 ## Estado e planejamento
 
 - [Lista de verificação de execução](<./TP2_CHECKLIST.md>)
-- [Modelo do relatório](<./TP2_RELATORIO_TEMPLATE.md>)
+- [Relatório consolidado do TP2](<./RELATORIO_CONSOLIDADO_TP2.md>)
 
 ## Relatórios e resultados
 
