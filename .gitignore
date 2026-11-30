@@ -2,6 +2,10 @@ __pycache__/
 *.py[cod]
 *.zip
 matrix_stride
+matrix_stride_gem5
+domain_collision
+domain_collision_gem5
+tp2/resultados/
 gem5/build/
 results/
 resultados/tp2*/

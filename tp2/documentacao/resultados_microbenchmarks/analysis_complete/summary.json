@@ -1,0 +1,542 @@
+{
+  "source_runs": "/mnt/c/Users/1472494/Desktop/TP2_AC3/tp2/resultados/tp2-microbenchmarks-20261129/runs_complete.json",
+  "formula": "(Treasure-LRU - LRU) / LRU * 100",
+  "rows": [
+    {
+      "suite": "Autoral",
+      "name": "llc_resident",
+      "profile": "LLC-resident",
+      "threads": 2,
+      "repetition": 1,
+      "lru_ipc": 1.605268,
+      "treasure_ipc": 1.605268,
+      "ipc_delta": 0.0,
+      "lru_miss_rate": 0.0,
+      "treasure_miss_rate": 0.0,
+      "miss_delta": null,
+      "miss_rate_delta": null,
+      "lru_seconds": 5.99825e-05,
+      "treasure_seconds": 5.99825e-05,
+      "time_delta": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "llc_resident",
+      "profile": "LLC-resident",
+      "threads": 2,
+      "repetition": 2,
+      "lru_ipc": 1.605268,
+      "treasure_ipc": 1.605268,
+      "ipc_delta": 0.0,
+      "lru_miss_rate": 0.0,
+      "treasure_miss_rate": 0.0,
+      "miss_delta": null,
+      "miss_rate_delta": null,
+      "lru_seconds": 5.99825e-05,
+      "treasure_seconds": 5.99825e-05,
+      "time_delta": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "llc_resident",
+      "profile": "LLC-resident",
+      "threads": 2,
+      "repetition": 3,
+      "lru_ipc": 1.605268,
+      "treasure_ipc": 1.605268,
+      "ipc_delta": 0.0,
+      "lru_miss_rate": 0.0,
+      "treasure_miss_rate": 0.0,
+      "miss_delta": null,
+      "miss_rate_delta": null,
+      "lru_seconds": 5.99825e-05,
+      "treasure_seconds": 5.99825e-05,
+      "time_delta": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "sequential",
+      "profile": "memory-intensive sequential",
+      "threads": 2,
+      "repetition": 1,
+      "lru_ipc": 0.3188805,
+      "treasure_ipc": 0.3188805,
+      "ipc_delta": 0.0,
+      "lru_miss_rate": 1.0,
+      "treasure_miss_rate": 1.0,
+      "miss_delta": 0.0,
+      "miss_rate_delta": 0.0,
+      "lru_seconds": 0.0003766035,
+      "treasure_seconds": 0.0003766035,
+      "time_delta": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "sequential",
+      "profile": "memory-intensive sequential",
+      "threads": 2,
+      "repetition": 2,
+      "lru_ipc": 0.3188805,
+      "treasure_ipc": 0.3188805,
+      "ipc_delta": 0.0,
+      "lru_miss_rate": 1.0,
+      "treasure_miss_rate": 1.0,
+      "miss_delta": 0.0,
+      "miss_rate_delta": 0.0,
+      "lru_seconds": 0.0003766035,
+      "treasure_seconds": 0.0003766035,
+      "time_delta": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "sequential",
+      "profile": "memory-intensive sequential",
+      "threads": 2,
+      "repetition": 3,
+      "lru_ipc": 0.3188805,
+      "treasure_ipc": 0.3188805,
+      "ipc_delta": 0.0,
+      "lru_miss_rate": 1.0,
+      "treasure_miss_rate": 1.0,
+      "miss_delta": 0.0,
+      "miss_rate_delta": 0.0,
+      "lru_seconds": 0.0003766035,
+      "treasure_seconds": 0.0003766035,
+      "time_delta": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "strided",
+      "profile": "memory-intensive strided",
+      "threads": 2,
+      "repetition": 1,
+      "lru_ipc": 0.337426,
+      "treasure_ipc": 0.337426,
+      "ipc_delta": 0.0,
+      "lru_miss_rate": 1.0,
+      "treasure_miss_rate": 1.0,
+      "miss_delta": 0.0,
+      "miss_rate_delta": 0.0,
+      "lru_seconds": 0.0006058985,
+      "treasure_seconds": 0.0006058985,
+      "time_delta": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "strided",
+      "profile": "memory-intensive strided",
+      "threads": 2,
+      "repetition": 2,
+      "lru_ipc": 0.337426,
+      "treasure_ipc": 0.337426,
+      "ipc_delta": 0.0,
+      "lru_miss_rate": 1.0,
+      "treasure_miss_rate": 1.0,
+      "miss_delta": 0.0,
+      "miss_rate_delta": 0.0,
+      "lru_seconds": 0.0006058985,
+      "treasure_seconds": 0.0006058985,
+      "time_delta": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "strided",
+      "profile": "memory-intensive strided",
+      "threads": 2,
+      "repetition": 3,
+      "lru_ipc": 0.337426,
+      "treasure_ipc": 0.337426,
+      "ipc_delta": 0.0,
+      "lru_miss_rate": 1.0,
+      "treasure_miss_rate": 1.0,
+      "miss_delta": 0.0,
+      "miss_rate_delta": 0.0,
+      "lru_seconds": 0.0006058985,
+      "treasure_seconds": 0.0006058985,
+      "time_delta": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "controlled_collision",
+      "profile": "controlled physical LLC-set conflict",
+      "threads": 2,
+      "repetition": 1,
+      "lru_ipc": 1.101314,
+      "treasure_ipc": 1.101314,
+      "ipc_delta": 0.0,
+      "lru_miss_rate": 0.5969421427000073,
+      "treasure_miss_rate": 0.5969421427000073,
+      "miss_delta": 0.0,
+      "miss_rate_delta": 0.0,
+      "lru_seconds": 0.000136343,
+      "treasure_seconds": 0.000136343,
+      "time_delta": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "controlled_collision",
+      "profile": "controlled physical LLC-set conflict",
+      "threads": 2,
+      "repetition": 2,
+      "lru_ipc": 1.101314,
+      "treasure_ipc": 1.101314,
+      "ipc_delta": 0.0,
+      "lru_miss_rate": 0.5969421427000073,
+      "treasure_miss_rate": 0.5969421427000073,
+      "miss_delta": 0.0,
+      "miss_rate_delta": 0.0,
+      "lru_seconds": 0.000136343,
+      "treasure_seconds": 0.000136343,
+      "time_delta": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "controlled_collision",
+      "profile": "controlled physical LLC-set conflict",
+      "threads": 2,
+      "repetition": 3,
+      "lru_ipc": 1.101314,
+      "treasure_ipc": 1.101314,
+      "ipc_delta": 0.0,
+      "lru_miss_rate": 0.5969421427000073,
+      "treasure_miss_rate": 0.5969421427000073,
+      "miss_delta": 0.0,
+      "miss_rate_delta": 0.0,
+      "lru_seconds": 0.000136343,
+      "treasure_seconds": 0.000136343,
+      "time_delta": 0.0
+    }
+  ],
+  "raw": [
+    {
+      "suite": "Autoral",
+      "name": "llc_resident",
+      "profile": "LLC-resident",
+      "threads": 2,
+      "repetition": 1,
+      "lru": {
+        "sim_seconds": 5.99825e-05,
+        "ipc": 1.605268,
+        "l2_accesses": 29985.0,
+        "l2_misses": 0.0,
+        "l2_miss_rate": 0.0
+      },
+      "treasure_lru": {
+        "sim_seconds": 5.99825e-05,
+        "ipc": 1.605268,
+        "l2_accesses": 29985.0,
+        "l2_misses": 0.0,
+        "l2_miss_rate": 0.0
+      }
+    },
+    {
+      "suite": "Autoral",
+      "name": "llc_resident",
+      "profile": "LLC-resident",
+      "threads": 2,
+      "repetition": 2,
+      "lru": {
+        "sim_seconds": 5.99825e-05,
+        "ipc": 1.605268,
+        "l2_accesses": 29985.0,
+        "l2_misses": 0.0,
+        "l2_miss_rate": 0.0
+      },
+      "treasure_lru": {
+        "sim_seconds": 5.99825e-05,
+        "ipc": 1.605268,
+        "l2_accesses": 29985.0,
+        "l2_misses": 0.0,
+        "l2_miss_rate": 0.0
+      }
+    },
+    {
+      "suite": "Autoral",
+      "name": "llc_resident",
+      "profile": "LLC-resident",
+      "threads": 2,
+      "repetition": 3,
+      "lru": {
+        "sim_seconds": 5.99825e-05,
+        "ipc": 1.605268,
+        "l2_accesses": 29985.0,
+        "l2_misses": 0.0,
+        "l2_miss_rate": 0.0
+      },
+      "treasure_lru": {
+        "sim_seconds": 5.99825e-05,
+        "ipc": 1.605268,
+        "l2_accesses": 29985.0,
+        "l2_misses": 0.0,
+        "l2_miss_rate": 0.0
+      }
+    },
+    {
+      "suite": "Autoral",
+      "name": "sequential",
+      "profile": "memory-intensive sequential",
+      "threads": 2,
+      "repetition": 1,
+      "lru": {
+        "sim_seconds": 0.0003766035,
+        "ipc": 0.3188805,
+        "l2_accesses": 53763.0,
+        "l2_misses": 53763.0,
+        "l2_miss_rate": 1.0
+      },
+      "treasure_lru": {
+        "sim_seconds": 0.0003766035,
+        "ipc": 0.3188805,
+        "l2_accesses": 53763.0,
+        "l2_misses": 53763.0,
+        "l2_miss_rate": 1.0
+      }
+    },
+    {
+      "suite": "Autoral",
+      "name": "sequential",
+      "profile": "memory-intensive sequential",
+      "threads": 2,
+      "repetition": 2,
+      "lru": {
+        "sim_seconds": 0.0003766035,
+        "ipc": 0.3188805,
+        "l2_accesses": 53763.0,
+        "l2_misses": 53763.0,
+        "l2_miss_rate": 1.0
+      },
+      "treasure_lru": {
+        "sim_seconds": 0.0003766035,
+        "ipc": 0.3188805,
+        "l2_accesses": 53763.0,
+        "l2_misses": 53763.0,
+        "l2_miss_rate": 1.0
+      }
+    },
+    {
+      "suite": "Autoral",
+      "name": "sequential",
+      "profile": "memory-intensive sequential",
+      "threads": 2,
+      "repetition": 3,
+      "lru": {
+        "sim_seconds": 0.0003766035,
+        "ipc": 0.3188805,
+        "l2_accesses": 53763.0,
+        "l2_misses": 53763.0,
+        "l2_miss_rate": 1.0
+      },
+      "treasure_lru": {
+        "sim_seconds": 0.0003766035,
+        "ipc": 0.3188805,
+        "l2_accesses": 53763.0,
+        "l2_misses": 53763.0,
+        "l2_miss_rate": 1.0
+      }
+    },
+    {
+      "suite": "Autoral",
+      "name": "strided",
+      "profile": "memory-intensive strided",
+      "threads": 2,
+      "repetition": 1,
+      "lru": {
+        "sim_seconds": 0.0006058985,
+        "ipc": 0.337426,
+        "l2_accesses": 90009.0,
+        "l2_misses": 90009.0,
+        "l2_miss_rate": 1.0
+      },
+      "treasure_lru": {
+        "sim_seconds": 0.0006058985,
+        "ipc": 0.337426,
+        "l2_accesses": 90009.0,
+        "l2_misses": 90009.0,
+        "l2_miss_rate": 1.0
+      }
+    },
+    {
+      "suite": "Autoral",
+      "name": "strided",
+      "profile": "memory-intensive strided",
+      "threads": 2,
+      "repetition": 2,
+      "lru": {
+        "sim_seconds": 0.0006058985,
+        "ipc": 0.337426,
+        "l2_accesses": 90009.0,
+        "l2_misses": 90009.0,
+        "l2_miss_rate": 1.0
+      },
+      "treasure_lru": {
+        "sim_seconds": 0.0006058985,
+        "ipc": 0.337426,
+        "l2_accesses": 90009.0,
+        "l2_misses": 90009.0,
+        "l2_miss_rate": 1.0
+      }
+    },
+    {
+      "suite": "Autoral",
+      "name": "strided",
+      "profile": "memory-intensive strided",
+      "threads": 2,
+      "repetition": 3,
+      "lru": {
+        "sim_seconds": 0.0006058985,
+        "ipc": 0.337426,
+        "l2_accesses": 90009.0,
+        "l2_misses": 90009.0,
+        "l2_miss_rate": 1.0
+      },
+      "treasure_lru": {
+        "sim_seconds": 0.0006058985,
+        "ipc": 0.337426,
+        "l2_accesses": 90009.0,
+        "l2_misses": 90009.0,
+        "l2_miss_rate": 1.0
+      }
+    },
+    {
+      "suite": "Autoral",
+      "name": "controlled_collision",
+      "profile": "controlled physical LLC-set conflict",
+      "threads": 2,
+      "repetition": 1,
+      "lru": {
+        "sim_seconds": 0.000136343,
+        "ipc": 1.101314,
+        "l2_accesses": 54548.0,
+        "l2_misses": 32562.0,
+        "l2_miss_rate": 0.5969421427000073
+      },
+      "treasure_lru": {
+        "sim_seconds": 0.000136343,
+        "ipc": 1.101314,
+        "l2_accesses": 54548.0,
+        "l2_misses": 32562.0,
+        "l2_miss_rate": 0.5969421427000073
+      }
+    },
+    {
+      "suite": "Autoral",
+      "name": "controlled_collision",
+      "profile": "controlled physical LLC-set conflict",
+      "threads": 2,
+      "repetition": 2,
+      "lru": {
+        "sim_seconds": 0.000136343,
+        "ipc": 1.101314,
+        "l2_accesses": 54548.0,
+        "l2_misses": 32562.0,
+        "l2_miss_rate": 0.5969421427000073
+      },
+      "treasure_lru": {
+        "sim_seconds": 0.000136343,
+        "ipc": 1.101314,
+        "l2_accesses": 54548.0,
+        "l2_misses": 32562.0,
+        "l2_miss_rate": 0.5969421427000073
+      }
+    },
+    {
+      "suite": "Autoral",
+      "name": "controlled_collision",
+      "profile": "controlled physical LLC-set conflict",
+      "threads": 2,
+      "repetition": 3,
+      "lru": {
+        "sim_seconds": 0.000136343,
+        "ipc": 1.101314,
+        "l2_accesses": 54548.0,
+        "l2_misses": 32562.0,
+        "l2_miss_rate": 0.5969421427000073
+      },
+      "treasure_lru": {
+        "sim_seconds": 0.000136343,
+        "ipc": 1.101314,
+        "l2_accesses": 54548.0,
+        "l2_misses": 32562.0,
+        "l2_miss_rate": 0.5969421427000073
+      }
+    }
+  ],
+  "aggregates": [
+    {
+      "suite": "Autoral",
+      "name": "llc_resident",
+      "profile": "LLC-resident",
+      "threads": 2,
+      "repetitions": 3,
+      "lru_ipc_mean": 1.605268,
+      "lru_ipc_stdev": 0.0,
+      "treasure_ipc_mean": 1.605268,
+      "treasure_ipc_stdev": 0.0,
+      "lru_miss_rate_mean": 0.0,
+      "lru_miss_rate_stdev": 0.0,
+      "treasure_miss_rate_mean": 0.0,
+      "treasure_miss_rate_stdev": 0.0,
+      "lru_seconds_mean": 5.99825e-05,
+      "lru_seconds_stdev": 0.0,
+      "treasure_seconds_mean": 5.99825e-05,
+      "treasure_seconds_stdev": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "sequential",
+      "profile": "memory-intensive sequential",
+      "threads": 2,
+      "repetitions": 3,
+      "lru_ipc_mean": 0.3188805,
+      "lru_ipc_stdev": 0.0,
+      "treasure_ipc_mean": 0.3188805,
+      "treasure_ipc_stdev": 0.0,
+      "lru_miss_rate_mean": 1.0,
+      "lru_miss_rate_stdev": 0.0,
+      "treasure_miss_rate_mean": 1.0,
+      "treasure_miss_rate_stdev": 0.0,
+      "lru_seconds_mean": 0.0003766035,
+      "lru_seconds_stdev": 0.0,
+      "treasure_seconds_mean": 0.0003766035,
+      "treasure_seconds_stdev": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "strided",
+      "profile": "memory-intensive strided",
+      "threads": 2,
+      "repetitions": 3,
+      "lru_ipc_mean": 0.337426,
+      "lru_ipc_stdev": 0.0,
+      "treasure_ipc_mean": 0.337426,
+      "treasure_ipc_stdev": 0.0,
+      "lru_miss_rate_mean": 1.0,
+      "lru_miss_rate_stdev": 0.0,
+      "treasure_miss_rate_mean": 1.0,
+      "treasure_miss_rate_stdev": 0.0,
+      "lru_seconds_mean": 0.0006058985,
+      "lru_seconds_stdev": 0.0,
+      "treasure_seconds_mean": 0.0006058985,
+      "treasure_seconds_stdev": 0.0
+    },
+    {
+      "suite": "Autoral",
+      "name": "controlled_collision",
+      "profile": "controlled physical LLC-set conflict",
+      "threads": 2,
+      "repetitions": 3,
+      "lru_ipc_mean": 1.101314,
+      "lru_ipc_stdev": 0.0,
+      "treasure_ipc_mean": 1.101314,
+      "treasure_ipc_stdev": 0.0,
+      "lru_miss_rate_mean": 0.5969421427000073,
+      "lru_miss_rate_stdev": 0.0,
+      "treasure_miss_rate_mean": 0.5969421427000073,
+      "treasure_miss_rate_stdev": 0.0,
+      "lru_seconds_mean": 0.000136343,
+      "lru_seconds_stdev": 0.0,
+      "treasure_seconds_mean": 0.000136343,
+      "treasure_seconds_stdev": 0.0
+    }
+  ]
+}

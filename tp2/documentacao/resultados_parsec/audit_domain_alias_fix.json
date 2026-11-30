@@ -1,0 +1,115 @@
+{
+  "accepted_runs": 12,
+  "effective_simulated_behavior_unchanged": true,
+  "domain_ownership_preserved_across_cpu_switch": true,
+  "unclassified_demand_checks": 0,
+  "remaining_unclassified_evictions": [
+    {
+      "name": "freqmine",
+      "repetition": 1,
+      "count": 4
+    },
+    {
+      "name": "freqmine",
+      "repetition": 2,
+      "count": 4
+    },
+    {
+      "name": "freqmine",
+      "repetition": 3,
+      "count": 4
+    },
+    {
+      "name": "x264",
+      "repetition": 1,
+      "count": 0
+    },
+    {
+      "name": "x264",
+      "repetition": 2,
+      "count": 0
+    },
+    {
+      "name": "x264",
+      "repetition": 3,
+      "count": 0
+    }
+  ],
+  "comparison_scope": "Alias correction affects metadata counters only. Earlier unclassified-owner cohort is excluded from final results.",
+  "previous_simulator_sha256": "fe424416aee8739869332717cd23def7f2df42950fa73674d7e511e866d47f89",
+  "accepted_simulator_sha256": "a48451ed1f8e185864f347def3ce6b387734c8b3eb4ad8cf5c5e00342266a907",
+  "runs": [
+    {
+      "name": "freqmine",
+      "policy": "lru",
+      "repetition": 1,
+      "effective_metrics_unchanged": true
+    },
+    {
+      "name": "freqmine",
+      "policy": "treasure_lru",
+      "repetition": 1,
+      "effective_metrics_unchanged": true
+    },
+    {
+      "name": "freqmine",
+      "policy": "lru",
+      "repetition": 2,
+      "effective_metrics_unchanged": true
+    },
+    {
+      "name": "freqmine",
+      "policy": "treasure_lru",
+      "repetition": 2,
+      "effective_metrics_unchanged": true
+    },
+    {
+      "name": "freqmine",
+      "policy": "lru",
+      "repetition": 3,
+      "effective_metrics_unchanged": true
+    },
+    {
+      "name": "freqmine",
+      "policy": "treasure_lru",
+      "repetition": 3,
+      "effective_metrics_unchanged": true
+    },
+    {
+      "name": "x264",
+      "policy": "lru",
+      "repetition": 1,
+      "effective_metrics_unchanged": true
+    },
+    {
+      "name": "x264",
+      "policy": "treasure_lru",
+      "repetition": 1,
+      "effective_metrics_unchanged": true
+    },
+    {
+      "name": "x264",
+      "policy": "lru",
+      "repetition": 2,
+      "effective_metrics_unchanged": true
+    },
+    {
+      "name": "x264",
+      "policy": "treasure_lru",
+      "repetition": 2,
+      "effective_metrics_unchanged": true
+    },
+    {
+      "name": "x264",
+      "policy": "lru",
+      "repetition": 3,
+      "effective_metrics_unchanged": true
+    },
+    {
+      "name": "x264",
+      "policy": "treasure_lru",
+      "repetition": 3,
+      "effective_metrics_unchanged": true
+    }
+  ]
+}

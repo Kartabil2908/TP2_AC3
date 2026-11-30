@@ -1,0 +1,72 @@
+{
+  "runs": 24,
+  "matched_pairs": 12,
+  "cases": 4,
+  "identical_hardware_except_llc_policy": true,
+  "roi_times_and_instructions_verified": true,
+  "simulator_binary_sha256": "e26e4733993d60a360b985c337970e42c2236d3312a8fc4b4f9b8d062a67bbaf",
+  "hardware_sha256": "70c82a7f2e0432b9b8607b855960693bd0a0758abfda49d898c397f9f9968f47",
+  "pairs": [
+    {
+      "case": "llc_resident",
+      "repetition": 1,
+      "matched": true
+    },
+    {
+      "case": "llc_resident",
+      "repetition": 2,
+      "matched": true
+    },
+    {
+      "case": "llc_resident",
+      "repetition": 3,
+      "matched": true
+    },
+    {
+      "case": "sequential",
+      "repetition": 1,
+      "matched": true
+    },
+    {
+      "case": "sequential",
+      "repetition": 2,
+      "matched": true
+    },
+    {
+      "case": "sequential",
+      "repetition": 3,
+      "matched": true
+    },
+    {
+      "case": "strided",
+      "repetition": 1,
+      "matched": true
+    },
+    {
+      "case": "strided",
+      "repetition": 2,
+      "matched": true
+    },
+    {
+      "case": "strided",
+      "repetition": 3,
+      "matched": true
+    },
+    {
+      "case": "controlled_collision",
+      "repetition": 1,
+      "matched": true
+    },
+    {
+      "case": "controlled_collision",
+      "repetition": 2,
+      "matched": true
+    },
+    {
+      "case": "controlled_collision",
+      "repetition": 3,
+      "matched": true
+    }
+  ],
+  "scope": "instrumentation only; unknown-domain evictions remain separately counted"
+}

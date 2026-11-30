@@ -4,11 +4,13 @@
 #include "base/statistics.hh"
 #include "mem/cache/replacement_policies/base.hh"
 #include "mem/cache/replacement_policies/treasure_buffer.hh"
+#include "mem/cache/replacement_policies/treasure_domain.hh"
 
 namespace gem5
 {
 
 struct TreasureLRURPParams;
+class System;
 namespace replacement_policy
 {
 class TreasureLRU;
@@ -23,6 +25,8 @@ struct TreasureLRUStats : public statistics::Group
     statistics::Scalar demandMissChecks;
     statistics::Scalar candidateHits;
     statistics::Scalar otherDomainMatches;
+    statistics::Scalar unknownDomainEvictions;
+    statistics::Scalar unknownDomainMissChecks;
 
     explicit TreasureLRUStats(replacement_policy::TreasureLRU *parent);
 };
@@ -37,16 +41,19 @@ class TreasureLRU : public Base
     {
         Tick lastTouchTick = 0;
         Addr blockAddress = 0;
-        RequestorID owner = Request::invldRequestorId;
+        std::uint32_t owner = UnknownTreasureDomain;
         bool hasLine = false;
         bool pendingEviction = false;
     };
 
     const unsigned blockSize;
+    System *const system;
+    const std::vector<std::string> domainPrefixes;
     TreasureBuffer buffer;
     TreasureLRUStats policyStats;
 
     Addr alignAddress(Addr address) const;
+    std::uint32_t domainFor(const PacketPtr pkt) const;
     void eraseBufferedBlock(Addr address);
 
   public:

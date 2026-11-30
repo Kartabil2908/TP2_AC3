@@ -72,16 +72,12 @@ int main(int argc, char **argv)
         matrix[i] = (uint64_t)(i % 104729U);
 
 #if defined(GEM5_M5OPS)
-    m5_reset_stats(0, 0);
+    m5_work_begin(0, 0);
 #endif
 
     warmup_elements = elements < 4096 ? elements : 4096;
     for (size_t i = 0; i < warmup_elements; ++i)
         checksum += matrix[i];
-
-#if defined(GEM5_M5OPS)
-    m5_reset_stats(0, 0);
-#endif
 
     for (size_t repeat = 0; repeat < repeats; ++repeat) {
         for (size_t row = 0; row < rows; ++row) {
@@ -92,7 +88,7 @@ int main(int argc, char **argv)
     }
 
 #if defined(GEM5_M5OPS)
-    m5_dump_stats(0, 0);
+    m5_work_end(0, 0);
 #endif
 
     printf("rows=%zu columns=%zu stride=%zu repeats=%zu bytes=%zu checksum=%"

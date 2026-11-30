@@ -1,0 +1,38 @@
+{
+  "runs": 12,
+  "matched_pairs": [
+    {
+      "name": "freqmine",
+      "repetition": 1,
+      "matched": true
+    },
+    {
+      "name": "freqmine",
+      "repetition": 2,
+      "matched": true
+    },
+    {
+      "name": "freqmine",
+      "repetition": 3,
+      "matched": true
+    },
+    {
+      "name": "x264",
+      "repetition": 1,
+      "matched": true
+    },
+    {
+      "name": "x264",
+      "repetition": 2,
+      "matched": true
+    },
+    {
+      "name": "x264",
+      "repetition": 3,
+      "matched": true
+    }
+  ],
+  "hardware_identical_across_cases": true,
+  "actual_hardware_policies_roi_and_threads_verified": true,
+  "scope": "short O3 windows from simsmall; tag instrumentation only"
+}
