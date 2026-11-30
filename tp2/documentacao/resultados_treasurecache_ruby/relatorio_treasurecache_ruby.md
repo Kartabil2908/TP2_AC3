@@ -87,6 +87,8 @@ Em `controlled_collision`, as 32 linhas em disputa cabem no buffer de 256 entrad
 
 ![Custo de desempenho em O3CPU](./figures/custo_o3cpu.png)
 
+![Tráfego à DRAM e eventos de propriedade do buffer](./figures/dram_e_eventos_buffer.png)
+
 ## 4. Limitações
 
 - Os resultados valem exclusivamente para o protocolo `MESI_Two_Level`, os parâmetros configurados (`256` entradas, `global_threshold = 128`, `2` núcleos) e as cargas sintéticas locais executadas em modo SE.

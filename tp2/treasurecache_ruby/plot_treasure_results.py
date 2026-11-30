@@ -139,11 +139,61 @@ def plot_cost(data: dict) -> None:
     save_fig(fig, "custo_o3cpu")
 
 
+def plot_dram_and_buffer(data: dict) -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 4.1))
+
+    # Left: Memory accesses (LRU base vs TreasureCache) in O3CPU
+    workloads = [
+        ("controlled_collision", "Colisão controlada"),
+        ("matrix_strided", "Matriz com saltos"),
+    ]
+    x = np.arange(len(workloads))
+    w = 0.32
+    mem_base = [data[k]["baseline_lru"]["treasure_stats"]["memoryAccesses"] for k, _ in workloads]
+    mem_tr = [data[k]["treasure_enabled"]["treasure_stats"]["memoryAccesses"] for k, _ in workloads]
+    b1 = ax1.bar(x - w / 2, mem_base, w, label="LRU base (DRAM)", color="#c53030")
+    b2 = ax1.bar(x + w / 2, mem_tr, w, label="TreasureCache (DRAM)", color="#2f855a")
+    ax1.bar_label(b1, fmt="%d", padding=2, fontsize=9)
+    ax1.bar_label(b2, fmt="%d", padding=2, fontsize=9)
+    ax1.set_xticks(x, [lbl for _, lbl in workloads])
+    ax1.set_ylabel("Acessos encaminhados à DRAM")
+    ax1.set_title("Redução de tráfego à memória (O3CPU)")
+    ax1.set_ylim(0, max(mem_base) * 1.18)
+    ax1.grid(axis="y", linestyle="--", alpha=0.4)
+    ax1.legend(frameon=False, loc="upper right")
+
+    # Right: Internal buffer ownership & replacement events in matrix_strided
+    st = data["matrix_strided"]["treasure_enabled"]["treasure_stats"]
+    ev_labels = [
+        "Ocupação\nmáxima",
+        "Invalidações\nde posse",
+        "Evicções\nseguras",
+        "Inserções\ndescartadas",
+    ]
+    ev_vals = [
+        st["peakOccupancy"],
+        st["ownershipInvalidations"],
+        st["secureEvictions"],
+        st["insertionsDropped"],
+    ]
+    x2 = np.arange(len(ev_labels))
+    b3 = ax2.bar(x2, ev_vals, width=0.5, color=["#2b6cb0", "#d69e2e", "#2f855a", "#718096"])
+    ax2.bar_label(b3, fmt="%d", padding=2, fontsize=9)
+    ax2.set_xticks(x2, ev_labels, fontsize=8.5)
+    ax2.set_ylabel("Contagem na ROI")
+    ax2.set_title("Gestão de posse no buffer (Matriz com saltos)")
+    ax2.set_ylim(0, max(ev_vals) * 1.18)
+    ax2.grid(axis="y", linestyle="--", alpha=0.4)
+
+    save_fig(fig, "dram_e_eventos_buffer")
+
+
 def main() -> None:
     summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
     plot_timing(summary["B_timing"])
     plot_mitigation(summary["C_mitigation"])
     plot_cost(summary["D_cost"])
+    plot_dram_and_buffer(summary["D_cost"])
     print(f"Figuras geradas em {OUT_DIR}")
 
 
