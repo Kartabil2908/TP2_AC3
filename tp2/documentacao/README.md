@@ -16,3 +16,4 @@
 ## Próxima etapa: demonstração funcional
 
 - [Especificação da demonstração funcional TreasureCache](<./ESPECIFICACAO_DEMONSTRACAO_FUNCIONAL_TREASURECACHE.md>)
+- [Relatório da demonstração funcional em gem5 Ruby](<./resultados_treasurecache_ruby/relatorio_treasurecache_ruby.md>)
