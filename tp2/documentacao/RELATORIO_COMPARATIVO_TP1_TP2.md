@@ -107,6 +107,8 @@ A extensão em gem5 Ruby fecha a lacuna apontada no TP1 e no TP2 exploratório:
 | **D. Custo (`O3CPU`)** | `controlled_collision` | IPC `0,110683`, `194.960` acessos DRAM | IPC `0,155989` (**+40,9%**), `454.870` hits no buffer, `0` DRAM |
 | **D. Custo (`O3CPU`)** | `matrix_strided` (`256x2048`, `16/1`) | IPC `0,481281`, `55.160` acessos DRAM | IPC `0,513448` (**+6,7%**), `99,92%` evicções filtradas, `0` descartes |
 
+![Comparativo de IPC absoluto por etapa](./figures_comparativo/comparativo_ipc_tp1_tp2.png)
+
 ![Variação relativa de IPC entre as etapas](./figures_comparativo/evolucao_ipc_relativo.png)
 
 ![Comparativo entre correspondência de tag, retorno de dados e mitigação](./figures_comparativo/comparativo_evidencias_tp1_tp2.png)

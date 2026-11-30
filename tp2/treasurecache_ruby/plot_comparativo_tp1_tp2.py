@@ -132,10 +132,77 @@ def plot_hits_and_mitigation(tp1_cands: dict[str, int], ruby: dict) -> None:
     save_fig(fig, "comparativo_evidencias_tp1_tp2")
 
 
+def plot_ipc_absoluto(ruby: dict) -> None:
+    d_cost = ruby["D_cost"]
+    fig, (ax1, ax2, ax3) = plt.subplots(
+        1, 3, figsize=(13.0, 4.2), gridspec_kw={"width_ratios": [1.1, 2.3, 1.2]}
+    )
+
+    # Panel 1: TP1 (ChampSim)
+    tp1_labels = ["stress", "base\n(perlbench)"]
+    tp1_lru = [0.00861, 1.857]
+    tp1_tr = [0.00861, 1.857]
+    x1 = np.arange(len(tp1_labels))
+    w = 0.34
+    b1a = ax1.bar(x1 - w / 2, tp1_lru, w, label="LRU base", color="#718096")
+    b1b = ax1.bar(x1 + w / 2, tp1_tr, w, label="Treasure-LRU", color="#d69e2e")
+    ax1.bar_label(b1a, fmt="%.3f", padding=2, fontsize=8)
+    ax1.bar_label(b1b, fmt="%.3f", padding=2, fontsize=8)
+    ax1.set_xticks(x1, tp1_labels, fontsize=8.5)
+    ax1.set_ylabel("IPC")
+    ax1.set_title("TP1 (ChampSim)")
+    ax1.set_ylim(0, 2.25)
+    ax1.grid(axis="y", linestyle="--", alpha=0.4)
+    ax1.legend(frameon=False, fontsize=8, loc="upper left")
+
+    # Panel 2: TP2 ClassicCache (36 execuções)
+    c_labels = ["llc_res", "seq", "strided", "colisão", "freqmine*", "x264*"]
+    c_vals = [1.605268, 0.318881, 0.337426, 1.101314, 0.561996, 3.289900]
+    x2 = np.arange(len(c_labels))
+    b2a = ax2.bar(x2 - w / 2, c_vals, w, label="LRU base", color="#718096")
+    b2b = ax2.bar(x2 + w / 2, c_vals, w, label="Treasure-LRU", color="#dd6b20")
+    ax2.bar_label(b2a, fmt="%.2f", padding=2, fontsize=7.5)
+    ax2.bar_label(b2b, fmt="%.2f", padding=2, fontsize=7.5)
+    ax2.set_xticks(x2, c_labels, fontsize=8)
+    ax2.set_title("TP2 Exploratório (gem5 ClassicCache, O3)")
+    ax2.set_ylim(0, 3.85)
+    ax2.grid(axis="y", linestyle="--", alpha=0.4)
+    ax2.legend(frameon=False, fontsize=8, loc="upper left")
+
+    # Panel 3: TP2 Ruby MESI_Two_Level (O3CPU)
+    r_labels = ["colisão\ncontrolada", "matriz\ncom saltos"]
+    r_lru = [
+        d_cost["controlled_collision"]["baseline_lru"]["ipc_mean"],
+        d_cost["matrix_strided"]["baseline_lru"]["ipc_mean"],
+    ]
+    r_tr = [
+        d_cost["controlled_collision"]["treasure_enabled"]["ipc_mean"],
+        d_cost["matrix_strided"]["treasure_enabled"]["ipc_mean"],
+    ]
+    x3 = np.arange(len(r_labels))
+    b3a = ax3.bar(x3 - w / 2, r_lru, w, label="LRU base", color="#718096")
+    b3b = ax3.bar(x3 + w / 2, r_tr, w, label="TreasureCache", color="#2b6cb0")
+    ax3.bar_label(b3a, fmt="%.3f", padding=2, fontsize=8)
+    ax3.bar_label(b3b, fmt="%.3f", padding=2, fontsize=8)
+    ax3.set_xticks(x3, r_labels, fontsize=8.5)
+    ax3.set_title("TP2 Funcional (gem5 Ruby, O3)")
+    ax3.set_ylim(0, 0.62)
+    ax3.grid(axis="y", linestyle="--", alpha=0.4)
+    ax3.legend(frameon=False, fontsize=8, loc="upper left")
+
+    fig.suptitle(
+        "Comparativo de IPC (LRU base vs. Treasure) por etapa (*PARSEC usa IPC agregado)",
+        y=1.03,
+        fontsize=11,
+    )
+    save_fig(fig, "comparativo_ipc_tp1_tp2")
+
+
 def main() -> None:
     tp1_deltas, tp1_cands = load_tp1_deltas()
     ruby = json.loads(RUBY_JSON.read_text(encoding="utf-8"))
     plot_ipc_delta(tp1_deltas, ruby)
+    plot_ipc_absoluto(ruby)
     plot_hits_and_mitigation(tp1_cands, ruby)
     print(f"Figuras comparativas geradas em {OUT_DIR}")
 
