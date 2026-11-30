@@ -7,5 +7,7 @@ As evidências brutas das 24 simulações e os logs estão em `tp2/resultados/tp
 Este relatório cobre somente os 24 microbenchmarks. As 12 medições PARSEC
 aceitas estão documentadas no [relatório PARSEC](../resultados_parsec/relatorio_parsec.md).
 SPEC CPU 2017 foi excluído do recorte exploratório, embora constasse na proposta
-original. O buffer funcional, com fornecimento de dados e latência, ainda não
-foi implementado; consulte o [plano do TP2](../RELATORIO_FALTANTES_E_PLANO_TP2.md).
+original. A demonstração funcional posterior, com fornecimento de dados e
+latência em gem5 Ruby, está documentada no
+[relatório da demonstração Ruby](../resultados_treasurecache_ruby/relatorio_treasurecache_ruby.md)
+e no [relatório consolidado](../RELATORIO_CONSOLIDADO_TP2.md).

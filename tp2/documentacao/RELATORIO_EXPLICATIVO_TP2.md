@@ -210,28 +210,31 @@ As repetições produziram métricas idênticas, com desvio padrão zero, nas co
 
 Um hash SHA-256 funciona como uma impressão digital para identificar o arquivo usado. No PARSEC, a configuração inicial mostra Atomic; a troca e a janela O3 são verificadas nos registros de execução e nos contadores correspondentes.
 
-## 9. O que ainda falta
+## 9. Etapa funcional em Ruby (`MESI_Two_Level`) e limites do estudo
 
-1. **Buffer funcional:** implementar armazenamento e fornecimento dos dados, coerência e latência; a especificação de handoff descreve os requisitos.
-2. **Representatividade:** limitar as conclusões às janelas curtas medidas; avaliar outras fases somente se for necessário generalizar para aplicações completas.
-3. **Relatório final:** incorporar os resultados, explicando as adaptações, as definições de IPC, a exclusão do SPEC e os limites do protótipo.
+Para superar a limitação da instrumentação `ClassicCache` (que apenas contava `candidate_hits` sem devolver bytes nem alterar latência), foi implementada uma prova de conceito funcional em **gem5 Ruby (`MESI_Two_Level`)** com `RubyTreasureBuffer` integrado ao controlador L2 e protocolo `ACK_EXIST`/`ACK_NOTEXIST` na L1.
 
-Também não foram realizados testes que demonstrem mitigação de ataques. Os domínios atuais são rótulos de núcleo, inclusive para threads do mesmo processo; não equivalem automaticamente a domínios reais de segurança.
+Os resultados completos estão em [`resultados_treasurecache_ruby/relatorio_treasurecache_ruby.md`](./resultados_treasurecache_ruby/relatorio_treasurecache_ruby.md) e no [`RELATORIO_CONSOLIDADO_TP2.md`](./RELATORIO_CONSOLIDADO_TP2.md):
+- **Correção:** `errs = 0` na leitura de volta após evicção limpa e sobrescrita suja (`dirtyOverwrites = 2`).
+- **Temporização:** `15` ciclos (LLC), `16` ciclos (buffer com `hit_latency = 2`, ou `15` com `hit_latency = 0`) e `33` ciclos (memória).
+- **Mitigação:** acurácia do observador no limiar DRAM (`28` ciclos) reduzida de `100,0%` para `50,0%` (equivalente ao acaso), mantendo separabilidade residual de `1` ciclo (`85%`–`90%`) sob observação ideal sem ruído.
+- **Custo (`O3CPU`):** `+40,9%` de IPC em `controlled_collision` e `+6,7%` em `matrix_strided`, com `99,92%` das evicções filtradas nesta última.
+
+Como limites, permanecem: (i) exclusão do `SPEC CPU 2017`, (ii) uso de cargas sintéticas em modo SE na etapa Ruby, (iii) ausência de `clflush` em tempo constante e (iv) janelas curtas nas medições exploratórias.
 
 ## 10. O que podemos concluir e colocar no artigo
 
-Já podemos descrever o ambiente, o código de instrumentação, os testes, a validação dos programas e os resultados das **36 simulações aceitas**.
+Podemos apresentar tanto o recorte exploratório (`ClassicCache`, **36 simulações aceitas** em microbenchmarks e PARSEC) quanto a demonstração funcional completa em Ruby (`MESI_Two_Level`, critérios A–D).
 
-Os contadores mostram que a instrumentação foi acionada e registrou conflitos e pressão no FIFO. As métricas de desempenho foram iguais entre LRU e protótipo nas janelas avaliadas.
-
-**Isso não significa que uma defesa Treasure-LRU completa tenha custo adicional zero.** O protótipo mantém o LRU efetivo e não fornece dados pelo buffer nem modela seu custo de proteção. Por isso, os resultados atuais ainda não respondem integralmente à hipótese original.
+É essencial manter a distinção entre as duas frentes: as 36 simulações em `ClassicCache` validam a metodologia pareada e a instrumentação de domínios, enquanto a extensão em Ruby comprova o fornecimento real de dados pelo buffer, a redução da lacuna temporal entre LLC e DRAM e o custo medido em `O3CPU` nas cargas sintéticas avaliadas.
 
 ## 11. De onde vieram as informações
 
 - Proposta original: `AC3___TP2.pdf`, especialmente as partes de metodologia e cargas de trabalho.
-- Relatório e estatísticas dos microbenchmarks: `TP2_microbenchmarks_2026-11-29/resultados/`.
-- Relatório, estatísticas e validações PARSEC: `TP2_PARSEC_2026-11-29/resultados/`.
-- Estado atualizado: `RELATORIO_FALTANTES_E_PLANO_TP2.md` e `TP2_CHECKLIST.md` no código entregue do TP2.
+- Relatório e estatísticas dos microbenchmarks: [`resultados_microbenchmarks/relatorio_microbenchmarks.md`](./resultados_microbenchmarks/relatorio_microbenchmarks.md).
+- Relatório, estatísticas e validações PARSEC: [`resultados_parsec/relatorio_parsec.md`](./resultados_parsec/relatorio_parsec.md).
+- Demonstração funcional em gem5 Ruby: [`resultados_treasurecache_ruby/relatorio_treasurecache_ruby.md`](./resultados_treasurecache_ruby/relatorio_treasurecache_ruby.md).
+- Consolidação e verificação: [`RELATORIO_CONSOLIDADO_TP2.md`](./RELATORIO_CONSOLIDADO_TP2.md) e [`TP2_CHECKLIST.md`](./TP2_CHECKLIST.md).
 
 O relatório de microbenchmarks cobre somente as 24 simulações daquela etapa;
 as 12 simulações PARSEC estão documentadas separadamente. SPEC não faz parte

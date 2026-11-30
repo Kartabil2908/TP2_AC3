@@ -4,8 +4,10 @@ Esta seção contém a proposta, o microbenchmark, o conjunto de alterações de
 
 - [Proposta](<./documentos/AC3___TP2.pdf>)
 - [Microbenchmark](<./benchmarks/matrix_stride.c>)
-- [Ambiente gem5](<./gem5/README.md>)
+- [Ambiente gem5 ClassicCache](<./gem5/README.md>)
+- [Demonstração funcional em Ruby](<./treasurecache_ruby/README.md>)
 - [Documentação](<./documentacao/README.md>)
+- [Relatório consolidado do TP2](<./documentacao/RELATORIO_CONSOLIDADO_TP2.md>)
 - [Testes](<./tests/run_matrix_stride_tests.ps1>)
 
 Ubuntu 24.04 no WSL2 e os compiladores foram verificados em 29/11/2026.
@@ -19,8 +21,11 @@ simsmall sem perdas; freqmine usa simsmall completo. Consulte
 [a preparação PARSEC](<./parsec/README.md>) e
 [o relatório](<./documentacao/resultados_parsec/relatorio_parsec.md>).
 
-O recorte exploratório reúne 24 microbenchmarks e 12 medições PARSEC. SPEC
-CPU 2017, prevista na proposta original, foi excluída deste escopo. A
-instrumentação atual não serve dados pelo buffer nem demonstra mitigação;
-consulte o [comparativo TP1–TP2](<./documentacao/RELATORIO_COMPARATIVO_TP1_TP2.md>)
-e a [especificação da demonstração funcional](<./documentacao/ESPECIFICACAO_DEMONSTRACAO_FUNCIONAL_TREASURECACHE.md>).
+O recorte exploratório reúne 24 microbenchmarks e 12 medições PARSEC em
+`ClassicCache`. SPEC CPU 2017, prevista na proposta original, foi excluída deste
+escopo. A demonstração funcional completa — com armazenamento e retorno de
+linhas, coerência, latência, mitigação e custo em `O3CPU` — foi implementada em
+gem5 Ruby (`MESI_Two_Level`) e documentada no
+[relatório da demonstração Ruby](<./documentacao/resultados_treasurecache_ruby/relatorio_treasurecache_ruby.md>)
+e no [relatório consolidado](<./documentacao/RELATORIO_CONSOLIDADO_TP2.md>).
+Consulte também o [comparativo TP1–TP2](<./documentacao/RELATORIO_COMPARATIVO_TP1_TP2.md>).

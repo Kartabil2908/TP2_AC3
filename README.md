@@ -15,10 +15,11 @@ tp1/                        Trabalho Prático 1
   tests/                    Testes isolados do buffer
 tp2/                        Trabalho Prático 2
   documentos/               Proposta AC3___TP2.pdf
-  gem5/                     Integração, scripts de execução e ferramentas de análise
-  benchmarks/               Teste de matriz com saltos de acesso
+  gem5/                     Integração ClassicCache, scripts de execução e análise
+  treasurecache_ruby/       Implementação funcional TreasureCache em Ruby (MESI_Two_Level)
+  benchmarks/               Testes de matriz e colisão física
   tests/                    Testes do TP2
-  documentacao/             Lista de verificação e relatório final
+  documentacao/             Lista de verificação, relatórios e resultados
 ```
 
 ## TP1
@@ -49,7 +50,8 @@ Treasure-LRU com O3CPU, caches privadas L1, LLC L2 compartilhada e modo SE.
 - [Microbenchmark C](<./tp2/benchmarks/matrix_stride.c>)
 - [Lista de verificação do TP2](<./tp2/documentacao/TP2_CHECKLIST.md>)
 - [Relatório consolidado do TP2](<./tp2/documentacao/RELATORIO_CONSOLIDADO_TP2.md>)
-- [Estado atual e plano de conclusão](<./tp2/documentacao/RELATORIO_FALTANTES_E_PLANO_TP2.md>)
+- [Demonstração funcional em Ruby](<./tp2/treasurecache_ruby/README.md>)
+- [Relatório da demonstração Ruby](<./tp2/documentacao/resultados_treasurecache_ruby/relatorio_treasurecache_ruby.md>)
 - [Comparativo TP1–TP2](<./tp2/documentacao/RELATORIO_COMPARATIVO_TP1_TP2.md>)
 - [Especificação da demonstração funcional](<./tp2/documentacao/ESPECIFICACAO_DEMONSTRACAO_FUNCIONAL_TREASURECACHE.md>)
 
@@ -74,8 +76,10 @@ política. As saídas foram validadas e os seis pares auditados. Consulte o
 e a [reprodução](<./tp2/parsec/README.md>). Os dois recortes somam 36 simulações
 aceitas; o projeto tem 43 testes Python aprovados.
 
-O recorte exploratório não inclui SPEC CPU 2017, embora a proposta original
-previsse essa suíte; essa diferença de escopo deve permanecer explícita. A
-política atual instrumenta identificadores de blocos: não serve dados nem
-modela a latência de uma defesa funcional. Os relatórios não concluem eficácia
-de segurança ou custo de desempenho de uma implementação completa TreasureCache.
+O recorte exploratório (`ClassicCache`, 36 simulações) não inclui SPEC CPU 2017,
+embora a proposta original previsse essa suíte, e apenas instrumenta
+identificadores de blocos sem servir dados. Já a prova de conceito funcional em
+Ruby (`MESI_Two_Level`) armazena e devolve linhas completas de 64 bytes com
+latência configurável, validando correção, temporização, mitigação no limiar
+DRAM (`100% -> 50%`) e custo em `O3CPU` sobre cargas sintéticas locais. Os
+resultados permanecem limitados às cargas, janelas e parâmetros avaliados.
