@@ -1,6 +1,6 @@
 # Lista de verificação do TP2
 
-Atualizado em 29/11/2026. Os itens concluídos são sustentados pelos arquivos de evidência.
+Atualizado em 30/11/2026. Os itens concluídos são sustentados pelos arquivos de evidência.
 
 ## Ambiente, código e testes
 
@@ -38,11 +38,9 @@ Atualizado em 29/11/2026. Os itens concluídos são sustentados pelos arquivos d
 
 ## Próxima etapa e escopo do artigo
 
-- [ ] Obter acesso autorizado ao SPEC CPU 2017.
-- [ ] Preparar e validar mcf, gcc e perlbench com suas entradas reais.
-- [x] Implementar runner SPEC pareado, com manifesto validado, hashes, isolamento dos arquivos de entrada, janela O3 fixa e análise automática.
-- [ ] Executar e analisar os pares SPEC com os binaries e entradas licenciados; o runner ainda não foi validado em uma instalação real do SPEC.
-- [ ] Implementar dados, coerência e latência do buffer ou confirmar o recorte de instrumentação com o professor.
+- [x] Delimitar a avaliação como exploratória, usando as medições existentes de PARSEC e microbenchmarks.
+- [x] Registrar que SPEC, prevista na proposta original, foi excluída deste recorte; não tratar a suíte como executada ou substituída pelos demais resultados.
+- [ ] Implementar e testar o fornecimento de dados, a coerência e a latência do buffer conforme a [especificação da demonstração](ESPECIFICACAO_DEMONSTRACAO_FUNCIONAL_TREASURECACHE.md).
 - [ ] Integrar os resultados ao artigo, com as variantes, as janelas e as limitações declaradas.
 
 O buffer atual registra identificadores de blocos e contadores. Ele não serve dados nem demonstra mitigação de ataques. Resultados iguais entre as políticas não significam custo adicional nulo de uma defesa funcional. As amostras são janelas curtas; conclusões sobre aplicações completas exigem uma seleção representativa de fases ou medições mais amplas.

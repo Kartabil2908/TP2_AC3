@@ -13,9 +13,7 @@ portanto, não valida a eficácia de segurança do TreasureCache.
 Os programas x264 e freqmine do PARSEC foram obtidos e compilados para o projeto.
 Use o [procedimento específico do PARSEC](../parsec/README.md), que inclui
 validação das saídas nativas e simuladas e configuração com threads reais
-em um processo compartilhado. O runner SPEC é separado e ainda não foi
-validado com binaries e entradas licenciados; não substitui o procedimento
-PARSEC validado.
+em um processo compartilhado.
 
 As alterações de integração também preservam os ponteiros dos processos
 clonados em modo SE durante a troca de CPU e direcionam os despertares futex
@@ -30,10 +28,8 @@ separadamente.
 - Executável Linux x86-64 de `tp2/benchmarks/matrix_stride.c`.
 - Python 3.8 ou mais recente para os scripts de integração e execução.
 
-As suítes SPEC CPU e PARSEC citadas na proposta não são distribuídas neste
-repositório. O SPEC exige acesso autorizado; o PARSEC é obtido separadamente
-pelo procedimento próprio. O script de matriz executa apenas o microbenchmark
-incluído no projeto.
+O PARSEC é obtido separadamente pelo procedimento próprio. O script de matriz
+executa apenas o microbenchmark incluído no projeto.
 
 ## Compilação e execução
 
@@ -56,20 +52,6 @@ python3 tp2/gem5/run_tp2_matrix.py \
   --work-markers --warmup-insts 100000 --roi-insts 300000
 ```
 
-## Runner SPEC CPU 2017
-
-O runner específico para mcf, gcc e perlbench está em
-`tp2/gem5/run_tp2_spec.py`; instruções, modelo de manifesto e limitações estão
-em [`tp2/spec/README.md`](../spec/README.md). Ele executa pares LRU e
-Treasure-LRU, preserva hashes e estatísticas brutas e chama o analisador
-`analyze_tp2_runs.py`. O modelo de manifesto contém placeholders e requer
-substituição por argumentos e entradas válidos obtidos com acesso autorizado.
-
-Esse runner ainda não foi usado com a suíte real: preparação das cargas,
-execução gem5 e análise de resultados SPEC permanecem pendentes. Não trate os
-testes locais do runner como evidência de medições SPEC concluídas. Consulte
-também `tp2/documentacao/TP2_CHECKLIST.md`.
-
 O script de matriz executa pares em modo SE com dois núcleos, L1 privadas,
 L2 compartilhada de 2 MiB, `O3CPU` e linhas de 64 bytes. Os núcleos 0 e 1
 executam processos independentes de uma thread, com saltos de acesso diferentes.
@@ -85,9 +67,8 @@ e o `stats.txt` permanecem na pasta de cada execução. A pasta de saída deve
 ser nova. Consulte `--help` para ajustar dimensões da matriz, repetições,
 parâmetros das caches e limite de instruções.
 
-Esse script não executa SPEC/PARSEC nem mede a latência de um buffer que
-fornece dados. Essas limitações devem ser consideradas antes de apresentar
-a avaliação integral do TP2 como concluída.
+Esse script não executa PARSEC nem mede a latência de um buffer que fornece
+dados. Essas limitações devem ser consideradas ao interpretar os resultados.
 
 ## Verificações locais
 
@@ -134,8 +115,8 @@ volátil por núcleo. `se_collision_roi.py` mapeia regiões físicas distintas
 para direcionar as 32 linhas ao conjunto 2016 da LLC. Cada núcleo excede
 as oito vias do conjunto da sua L1, e os dois disputam o mesmo conjunto de
 16 vias da LLC, sem reduzir a cache. É um diagnóstico artificial, não uma
-aplicação natural ou um substituto de SPEC/PARSEC. Os endereços mapeados
-ficam em `roi.json`.
+aplicação natural nem um substituto das cargas PARSEC reportadas. Os endereços
+mapeados ficam em `roi.json`.
 
 O diagnóstico exige valores positivos de evicções cruzadas, inserções,
 sobrescritas FIFO válidas e correspondências de identificadores. Evicções
@@ -204,6 +185,6 @@ alterações já aplicadas e atualizar a versão original do projeto; rejeita
 modificações não reconhecidas. Use `--check` para verificar sem gravar e
 recompile o gem5 depois de atualizar a integração.
 
-O SPEC CPU 2017 continua pendente. O PARSEC foi executado pelo procedimento
-específico, com as variantes, validações e limitações documentadas no
+O PARSEC foi executado pelo procedimento específico, com as variantes,
+validações e limitações documentadas no
 [relatório PARSEC](../documentacao/resultados_parsec/relatorio_parsec.md).

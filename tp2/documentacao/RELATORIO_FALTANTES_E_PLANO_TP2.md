@@ -1,6 +1,6 @@
 # Estado do TP2 e próximos passos
 
-Atualização de 29/11/2026, baseada nas execuções e arquivos brutos preservados.
+Atualização de 30/11/2026, baseada nas execuções e arquivos brutos preservados.
 
 ## Concluído
 
@@ -26,7 +26,9 @@ Os arquivos H.264 podem ter bytes diferentes e representar os mesmos pixels. A v
 
 Na medição há preparação Atomic e aquecimento O3 antes da reinicialização dos contadores. No x264 aguarda-se atividade da segunda thread de trabalho antes da troca para O3. A janela mede 300 mil instruções no núcleo 1 após 100 mil instruções de aquecimento O3; as contagens reais de todos os núcleos são registradas. O tempo da tabela corresponde à janela, não à aplicação inteira.
 
-Consulte o [relatório PARSEC](resultados_parsec/relatorio_parsec.md), as [instruções de reprodução](../parsec/README.md) e o [lista de verificação](TP2_CHECKLIST.md).
+Consulte o [relatório PARSEC](resultados_parsec/relatorio_parsec.md), as
+[instruções de reprodução](../parsec/README.md) e a
+[lista de verificação](TP2_CHECKLIST.md).
 
 ## Evidências e código
 
@@ -43,12 +45,18 @@ O gem5 anterior dos microbenchmarks foi preservado como `build/X86/gem5.opt.micr
 
 A coleta aceita também preserva os domínios através de aliases, por exemplo `cpu0|switch_cpus0`. Linhas carregadas durante o avanço rápido mantêm o núcleo proprietário após a troca. A versão anterior à correção foi preservada em `build/X86/gem5.opt.parsec-pre-alias`; seus contadores PARSEC não integram as tabelas finais.
 
+## Escopo escolhido
+
+O recorte atual contém 24 simulações de microbenchmarks e 12 simulações
+PARSEC. A proposta original previa SPEC CPU 2017, mas essa suíte foi
+deliberadamente excluída do trabalho exploratório; não é uma execução
+pendente nem deve ser apresentada como coberta pelos resultados existentes.
+
 ## O que ainda falta
 
-1. **SPEC CPU 2017:** obter acesso autorizado e preparar mcf/gcc/perlbench com argumentos e entradas válidos. Foi implementado um runner pareado dedicado, com janelas O3 fixas, hashes e isolamento dos arquivos de entrada em `tp2/gem5/run_tp2_spec.py`; ele ainda não foi executado porque esta branch não contém binaries nem entradas licenciadas. A execução e validação com a instalação real continuam pendentes.
-2. **Buffer funcional:** implementar fornecimento de dados, coerência e latência do buffer, ou confirmar com o professor o recorte de instrumentação. O protótipo atual registra identificadores de blocos e contadores, preservando o comportamento efetivo do LRU.
-3. **Representatividade das amostras:** as janelas atuais são curtas e correspondem a fases específicas. Ampliar ou selecionar outras janelas antes de generalizar para aplicações completas; documentar qualquer mudança de escopo em relação à proposta.
-4. **Artigo final:** integrar a metodologia e os resultados realmente executados, com as limitações acima. As medições iguais entre as políticas não estimam custo adicional nulo de uma defesa completa.
+1. **Demonstração funcional:** implementar o fornecimento de dados, coerência e latência do buffer. O protótipo atual registra identificadores de blocos e contadores, preservando o comportamento efetivo do LRU. Consulte a [especificação da demonstração](ESPECIFICACAO_DEMONSTRACAO_FUNCIONAL_TREASURECACHE.md).
+2. **Representatividade:** as janelas atuais são curtas e correspondem a fases específicas. Limitar as conclusões a essas amostras; ampliar ou selecionar outras janelas somente se o escopo acadêmico exigir generalizações para aplicações completas.
+3. **Relatório final:** integrar metodologia e resultados realmente executados, explicitar a exclusão do SPEC e manter as limitações acima. As métricas iguais entre as políticas não estimam custo adicional nulo de uma defesa completa.
 
 ## Limite das conclusões
 

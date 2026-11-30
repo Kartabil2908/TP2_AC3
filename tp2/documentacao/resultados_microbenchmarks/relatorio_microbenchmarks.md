@@ -2,9 +2,16 @@
 
 ## Escopo e resultado
 
-Foram concluídas 24 simulações reais de microbenchmarks em 2026-11-29, organizadas em pares LRU/Treasure-LRU. A avaliação mede a integração de um buffer de identificadores de blocos e seus contadores. O protótipo não serve dados pelo buffer e não implementa uma defesa funcional contra ataques.
+Foram concluídas 24 simulações reais de microbenchmarks em 2026-11-29,
+organizadas em pares LRU/Treasure-LRU. Este relatório cobre apenas essa etapa:
+a avaliação mede a integração de um buffer de identificadores de blocos e
+seus contadores. O protótipo não serve dados pelo buffer e não implementa uma
+defesa funcional contra ataques.
 
-SPEC CPU 2017 e PARSEC 3.0 não foram executados: os programas e as entradas não estavam disponíveis. Os microbenchmarks não substituem essas suítes na proposta original sem uma revisão explícita de escopo.
+As 12 simulações PARSEC aceitas estão documentadas separadamente no
+[relatório PARSEC](../resultados_parsec/relatorio_parsec.md). SPEC CPU 2017,
+prevista na proposta original, foi excluída do recorte exploratório; os
+microbenchmarks e PARSEC não devem ser descritos como resultados de SPEC.
 
 ## Ambiente e metodologia
 
@@ -83,9 +90,11 @@ Esta implementação preserva o LRU efetivo e não modela latência, forneciment
 
 ## Conclusão e pendências
 
-O recorte de microbenchmarks fornece medições reais e reproduzíveis para a instrumentação da LLC no gem5. Ele não permite confirmar a hipótese original sobre o custo de uma defesa funcional sob SPEC/PARSEC, nem concluir que ataques foram bloqueados.
-
-Para cumprir integralmente a proposta original, ainda é necessário obter SPEC/PARSEC com suas entradas, validar os modos de execução e threads dessas aplicações, implementar a semântica funcional e a latência do buffer ou obter aprovação de um recorte de instrumentação, e executar a avaliação correspondente.
+O recorte de microbenchmarks fornece medições reais e reproduzíveis para a
+instrumentação da LLC no gem5. Em conjunto com as 12 medições PARSEC
+documentadas separadamente, ele não demonstra o custo de uma defesa funcional
+nem que ataques foram bloqueados. O escopo não inclui SPEC CPU 2017; a
+diferença em relação à proposta original deve ser declarada.
 
 ## Reprodução e evidências
 

@@ -7,8 +7,8 @@ histórica; eles não validam a correção de domínio adicionada posteriormente
 
 Este relatório registra uma prova de conceito estatística no ChampSim. Ela não é uma
 reprodução da avaliação do artigo TreasureCache nem uma validação de segurança.
-Consulte o [guia do repositório](../../README.md) e a
-[síntese dos artigos](../../artigos/README.md) para o contexto.
+Consulte o [guia do TP1](../../README.md) e a
+[síntese dos artigos](../../../artigos/README.md) para o contexto.
 
 | Cenário | Política | Instruções | Ciclos | IPC | Acertos da LLC | Falhas da LLC | Inserções* | Candidatos* |
 |---|---|---:|---:|---:|---:|---:|---:|---:|

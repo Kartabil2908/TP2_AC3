@@ -74,7 +74,11 @@ As repetições usam as mesmas entradas e parâmetros determinísticos. Desvio p
 
 A tentativa inicial do x264 com QP=20 apresentou diferenças nos pixels ao comparar Linux e gem5 e foi excluída. O modo QP=0 foi escolhido para permitir uma verificação exata contra a entrada. Essa escolha muda a configuração do codificador; os dados não devem ser apresentados como resultados do perfil-padrão PARSEC x264 nem extrapolados para todos os modos de compressão.
 
-Esta etapa resolve a obtenção, compilação e execução validada do PARSEC e acrescenta amostras de desempenho reproduzíveis. A avaliação integral da proposta ainda depende do SPEC, de janelas representativas mais longas e da semântica funcional/latência do buffer, ou de revisão explícita do escopo acadêmico.
+Esta etapa documenta a obtenção, compilação e execução validada do PARSEC e
+acrescenta amostras de desempenho reproduzíveis. O recorte exploratório não
+inclui SPEC CPU 2017, embora a proposta original a previsse; essa diferença
+deve ser declarada. As janelas são curtas e o buffer não tem semântica
+funcional nem latência modelada.
 
 ## Evidências
 

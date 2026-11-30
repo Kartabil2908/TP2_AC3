@@ -44,13 +44,14 @@ Treasure-LRU com O3CPU, caches privadas L1, LLC L2 compartilhada e modo SE.
 - [Proposta do TP2](<./tp2/documentos/AC3___TP2.pdf>)
 - [Instruções e estado do gem5](<./tp2/gem5/README.md>)
 - [Alterações de integração do gem5](<./tp2/gem5/apply_gem5_overlay.py>)
-- [Script de execução matrix/stride](<./tp2/gem5/run_tp2_matrix.py>)
-- [Script de execução SPEC/PARSEC](<./tp2/gem5/run_tp2_workloads.py>)
-- [Agregador de resultados](<./tp2/gem5/analyze_tp2_runs.py>)
+- [Reprodução dos microbenchmarks](<./tp2/gem5/reproduce_microbenchmarks.sh>)
+- [Reprodução PARSEC](<./tp2/parsec/README.md>)
 - [Microbenchmark C](<./tp2/benchmarks/matrix_stride.c>)
 - [Lista de verificação do TP2](<./tp2/documentacao/TP2_CHECKLIST.md>)
 - [Modelo do relatório](<./tp2/documentacao/TP2_RELATORIO_TEMPLATE.md>)
 - [Estado atual e plano de conclusão](<./tp2/documentacao/RELATORIO_FALTANTES_E_PLANO_TP2.md>)
+- [Comparativo TP1–TP2](<./tp2/documentacao/RELATORIO_COMPARATIVO_TP1_TP2.md>)
+- [Especificação da demonstração funcional](<./tp2/documentacao/ESPECIFICACAO_DEMONSTRACAO_FUNCIONAL_TREASURECACHE.md>)
 
 ## Artigos comuns
 
@@ -73,6 +74,8 @@ política. As saídas foram validadas e os seis pares auditados. Consulte o
 e a [reprodução](<./tp2/parsec/README.md>). Os dois recortes somam 36 simulações
 aceitas; o projeto tem 43 testes Python aprovados.
 
-SPEC continua pendente. A política é instrumentação de identificadores de blocos: não serve dados
-nem modela a latência de uma defesa funcional. Os relatórios não concluem
-eficácia de segurança ou custo adicional de desempenho de uma implementação completa TreasureCache.
+O recorte exploratório não inclui SPEC CPU 2017, embora a proposta original
+previsse essa suíte; essa diferença de escopo deve permanecer explícita. A
+política atual instrumenta identificadores de blocos: não serve dados nem
+modela a latência de uma defesa funcional. Os relatórios não concluem eficácia
+de segurança ou custo de desempenho de uma implementação completa TreasureCache.

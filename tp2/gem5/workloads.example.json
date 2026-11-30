@@ -11,30 +11,6 @@
   "roi_insts": 500000000,
   "workloads": [
     {
-      "suite": "SPEC CPU 2017",
-      "name": "mcf",
-      "profile": "memory-intensive",
-      "executable": "/absolute/path/to/spec2017/mcf",
-      "options": "/absolute/path/to/mcf/input-file",
-      "threads": 1
-    },
-    {
-      "suite": "SPEC CPU 2017",
-      "name": "gcc",
-      "profile": "compute-intensive",
-      "executable": "/absolute/path/to/spec2017/gcc",
-      "options": "-O3 -fsyntax-only input.c",
-      "threads": 1
-    },
-    {
-      "suite": "SPEC CPU 2017",
-      "name": "perlbench",
-      "profile": "compute-intensive",
-      "executable": "/absolute/path/to/spec2017/perlbench",
-      "options": "script.pl",
-      "threads": 1
-    },
-    {
       "suite": "PARSEC 3.0",
       "name": "x264",
       "profile": "multithreaded LLC",

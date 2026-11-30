@@ -1,6 +1,6 @@
 # Relatório do TP2 — O que era para fazer e o que fizemos
 
-Atualizado em 29/11/2026.
+Atualizado em 30/11/2026.
 
 ## 1. Qual era a ideia do trabalho
 
@@ -70,7 +70,9 @@ Um **benchmark** é um programa ou teste usado para avaliar um sistema. Um **mic
 
 Um **processo** é uma instância de programa em execução. **Threads** são fluxos de execução dentro de um processo que podem compartilhar memória. Os **núcleos** executam essas threads.
 
-PARSEC e SPEC são coleções de benchmarks. Neste trabalho, executamos dois programas do PARSEC. O SPEC ficou para a próxima etapa.
+PARSEC e SPEC são coleções de benchmarks. Neste recorte exploratório,
+executamos dois programas do PARSEC. O SPEC, previsto na proposta original,
+foi excluído do escopo atual e não é coberto pelos resultados apresentados.
 
 ### Aquecimento, ROI e métricas
 
@@ -210,10 +212,9 @@ Um hash SHA-256 funciona como uma impressão digital para identificar o arquivo 
 
 ## 9. O que ainda falta
 
-1. **SPEC CPU 2017:** obter acesso autorizado, preparar `mcf`, `gcc` e `perlbench`, validar suas respostas e executar os pares.
-2. **Buffer funcional:** implementar armazenamento e fornecimento dos dados, coerência e latência, ou discutir com o professor um recorte centrado na instrumentação.
-3. **Representatividade:** avaliar janelas maiores ou outras fases antes de generalizar para aplicações completas.
-4. **Artigo final:** incorporar os resultados, explicando as adaptações, as definições de IPC e os limites do protótipo.
+1. **Buffer funcional:** implementar armazenamento e fornecimento dos dados, coerência e latência; a especificação de handoff descreve os requisitos.
+2. **Representatividade:** limitar as conclusões às janelas curtas medidas; avaliar outras fases somente se for necessário generalizar para aplicações completas.
+3. **Relatório final:** incorporar os resultados, explicando as adaptações, as definições de IPC, a exclusão do SPEC e os limites do protótipo.
 
 Também não foram realizados testes que demonstrem mitigação de ataques. Os domínios atuais são rótulos de núcleo, inclusive para threads do mesmo processo; não equivalem automaticamente a domínios reais de segurança.
 
@@ -232,4 +233,7 @@ Os contadores mostram que a instrumentação foi acionada e registrou conflitos 
 - Relatório, estatísticas e validações PARSEC: `TP2_PARSEC_2026-11-29/resultados/`.
 - Estado atualizado: `RELATORIO_FALTANTES_E_PLANO_TP2.md` e `TP2_CHECKLIST.md` no código entregue do TP2.
 
-A indicação de PARSEC pendente no relatório antigo dos microbenchmarks foi superada pela etapa PARSEC descrita neste documento. O SPEC continua pendente.
+O relatório de microbenchmarks cobre somente as 24 simulações daquela etapa;
+as 12 simulações PARSEC estão documentadas separadamente. SPEC não faz parte
+do recorte atual e permanece uma diferença explícita em relação à proposta
+original, não uma medição pendente.
