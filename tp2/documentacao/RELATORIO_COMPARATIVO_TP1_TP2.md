@@ -3,22 +3,24 @@
 ## Objetivo e escopo
 
 Este relatório compara os resultados históricos do Treasure-LRU no TP1 com as
-medições LRU/Treasure-LRU já registradas no TP2. Não foram executadas novas
-simulações para esta comparação.
+medições já registradas no TP2 em duas etapas: o recorte exploratório
+`ClassicCache` (36 simulações) e a prova de conceito funcional em gem5 Ruby
+(`MESI_Two_Level`). Os números originais do TP1 e das 36 execuções `ClassicCache`
+são preservados integralmente; não foram convertidos `candidate_hits` antigos em
+hits funcionais.
 
-Os resultados permitem comparar tendências dentro de cada etapa, mas não
-constituem uma comparação quantitativa direta entre TP1 e TP2: os simuladores,
-as cargas, as configurações e as janelas são diferentes.
+Os resultados permitem comparar a evolução metodológica entre as etapas, mas não
+constituem uma comparação quantitativa direta de números absolutos entre TP1 e
+TP2: os simuladores, as cargas, as configurações e as janelas são diferentes.
 
 ## Metodologias
 
-| Aspecto | TP1 | TP2 |
-|---|---|---|
-| Simulador | ChampSim, baseado em traces | gem5 v24.1.0.3, execução SE com X86 O3 |
-| Cargas reportadas | `stress` sintético e trace `600.perlbench_s-210B` | Quatro microbenchmarks sintéticos, `freqmine` simsmall e variante reduzida de `x264` |
-| Medição | `stress`: 10 mil instruções após aquecimento de 1 mil; `base`: 5 milhões após aquecimento de 1 milhão | ROI de 300 mil instruções, com aquecimento; três repetições por carga e política |
-| Organização | Um par LRU/Treasure por cenário nos dados preservados | 24 execuções de microbenchmarks e 12 execuções PARSEC |
-| Contadores do buffer | Incluem aquecimento e simulação; dados históricos anteriores à correção de evicções entre domínios | Coletados na ROI; registram identificadores e eventos, sem fornecer dados pelo buffer |
+| Aspecto | TP1 (ChampSim) | TP2 Exploratório (`ClassicCache`) | TP2 Funcional (`Ruby MESI_Two_Level`) |
+|---|---|---|---|
+| Simulador | ChampSim, baseado em traces | gem5 v24.1.0.3, SE com X86 O3 | gem5 v24.1.0.3, SE com TimingSimpleCPU (A–C) e O3 (D) |
+| Cargas reportadas | `stress` sintético e `600.perlbench_s-210B` | 4 microbenchmarks, `freqmine` simsmall e `x264` reduzido | `roundtrip_test`, `timing_bench`, `mitigation_bench`, `controlled_collision` e `matrix_strided` |
+| Medição | `stress`: 10 mil insts; `base`: 5 milhões | ROI de 300 mil insts, 3 repetições por carga e política | A–C: rodadas controladas; D: ROI de 200 mil insts após 50 mil de aquecimento |
+| Buffer e coerência | Apenas tags e domínios (dados históricos pré-revisão) | Apenas tags e domínios na política de substituição | `DataBlock` completo (64 B), `ACK_EXIST`/`ACK_NOTEXIST`, `security_domain_list`, latência modelada |
 
 No TP2, os microbenchmarks usam dois núcleos; o PARSEC provisiona quatro
 núcleos e executa threads reais. A configuração do TP1 não é equivalente a
@@ -93,6 +95,22 @@ nem comprova mitigação de canal lateral**. As métricas iguais entre LRU e
 Treasure-LRU continuam significando apenas que não houve diferença observada
 nessas métricas e janelas com a implementação instrumentada.
 
+## Etapa funcional do TP2 (`Ruby MESI_Two_Level`)
+
+A extensão em gem5 Ruby fecha a lacuna apontada no TP1 e no TP2 exploratório:
+
+| Critério | Carga / Configuração | Linha de base (`LRU`) | `TreasureCache` funcional |
+|---|---|---:|---:|
+| **A. Correção** | `roundtrip_test` (limpa + suja) | `errs = 0`, `bufferDataReturns = 0` | `errs = 0`, `bufferDataReturns = 34`, `dirtyOverwrites = 2` |
+| **B. Temporização** | `timing_bench` (`TimingSimpleCPU`) | LLC `15` / Buffer `33` / Memória `33` ciclos | LLC `15` / Buffer `16` (`lat=2`) ou `15` (`lat=0`) / Memória `33` ciclos |
+| **C. Mitigação** | `mitigation_bench` (limiar DRAM 28 ciclos) | Acurácia **100,0%** (`19,4` vs `37,0` ciclos) | Acurácia **50,0%** (`19,6` vs `20,0` ciclos); `85%`–`90%` no limiar oráculo de 1 ciclo |
+| **D. Custo (`O3CPU`)** | `controlled_collision` | IPC `0,110683`, `194.960` acessos DRAM | IPC `0,155989` (**+40,9%**), `454.870` hits no buffer, `0` DRAM |
+| **D. Custo (`O3CPU`)** | `matrix_strided` (`256x2048`, `16/1`) | IPC `0,481281`, `55.160` acessos DRAM | IPC `0,513448` (**+6,7%**), `99,92%` evicções filtradas, `0` descartes |
+
+![Variação relativa de IPC entre as etapas](./figures_comparativo/evolucao_ipc_relativo.png)
+
+![Comparativo entre correspondência de tag, retorno de dados e mitigação](./figures_comparativo/comparativo_evidencias_tp1_tp2.png)
+
 ## Comparação e interpretação
 
 O resultado comum às duas etapas é que a política Treasure-LRU medida
@@ -121,16 +139,11 @@ buffer, mitigação de ataque ou latência de uma defesa funcional.
 
 ## Conclusão
 
-Como evidência exploratória, o TP2 amplia o conjunto de cargas analisadas em
-relação aos dois cenários históricos do TP1 e confirma, dentro de suas próprias
-simulações pareadas, métricas iguais entre LRU e a instrumentação
-Treasure-LRU. A alegação do slide do TP1 de mitigação efetiva não é comprovada
-pelos contadores apresentados; o TP2 também não demonstra a mitigação, embora
-descreva corretamente os `candidate_hits` como correspondências de tags, não
-como acessos servidos. A comparação não demonstra uma melhoria de desempenho
-do TP2 sobre o TP1 nem valida uma TreasureCache funcional. O resultado deve
-ser apresentado como continuidade da instrumentação experimental, com os
-limites de cada etapa explicitados.
+Em síntese, a evolução entre as etapas é nítida:
+
+1. **TP1 (ChampSim):** registrou `10.162` `candidate_hits` no cenário `stress` sem retorno de dados nem separação válida entre domínios; a afirmação do slide de "mitigação ativa" não se sustenta nos logs preservados.
+2. **TP2 Exploratório (`ClassicCache`):** corrigiu a atribuição explícita de domínios e a medição em ROI em 36 execuções pareadas, confirmando variação de `0%` entre LRU e instrumentação sem retorno de dados.
+3. **TP2 Funcional (`Ruby MESI_Two_Level`):** implementou armazenamento e retorno real de blocos de `64` bytes com política de inserção/substituição segura e latência modelada, comprovando recuperação íntegra dos dados (`errs = 0`), redução da acurácia do observador no limiar DRAM de `100%` para `50%` e o impacto real em `O3CPU` nas cargas sintéticas avaliadas.
 
 ## Fontes
 
@@ -140,3 +153,5 @@ limites de cada etapa explicitados.
 - [Relatório dos microbenchmarks do TP2](./resultados_microbenchmarks/relatorio_microbenchmarks.md)
 - [Relatório PARSEC do TP2](./resultados_parsec/relatorio_parsec.md)
 - [Contabilização de candidatos no TP2](../gem5/src/mem/cache/replacement_policies/treasure_lru_rp.cc)
+- [Relatório da demonstração funcional em Ruby](./resultados_treasurecache_ruby/relatorio_treasurecache_ruby.md)
+- [Relatório consolidado do TP2](./RELATORIO_CONSOLIDADO_TP2.md)
