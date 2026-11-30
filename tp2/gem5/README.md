@@ -13,8 +13,8 @@ portanto, não valida a eficácia de segurança do TreasureCache.
 Os programas x264 e freqmine do PARSEC foram obtidos e compilados para o projeto.
 Use o [procedimento específico do PARSEC](../parsec/README.md), que inclui
 validação das saídas nativas e simuladas e configuração com threads reais
-em um processo compartilhado. O script genérico de cargas descrito abaixo
-continua sendo um esboço para preparar o SPEC; não substitui o procedimento
+em um processo compartilhado. O runner SPEC é separado e ainda não foi
+validado com binaries e entradas licenciados; não substitui o procedimento
 PARSEC validado.
 
 As alterações de integração também preservam os ponteiros dos processos
@@ -56,28 +56,19 @@ python3 tp2/gem5/run_tp2_matrix.py \
   --work-markers --warmup-insts 100000 --roi-insts 300000
 ```
 
-Para preparar o uso futuro do script genérico, copie
-`tp2/gem5/workloads.example.json` para um manifesto privado com os caminhos
-reais dos executáveis, as licenças e os identificadores das entradas.
-Esse procedimento ainda precisa ser validado com o SPEC. Para o PARSEC,
-use o procedimento específico indicado acima.
+## Runner SPEC CPU 2017
 
-```sh
-python3 tp2/gem5/run_tp2_workloads.py \
-  --gem5-root /path/to/gem5-v24.1.0.3 \
-  --gem5-bin /path/to/gem5-v24.1.0.3/build/X86/gem5.opt \
-  --manifest /path/to/workloads.json \
-  --output-dir /path/to/results/tp2-full
+O runner específico para mcf, gcc e perlbench está em
+`tp2/gem5/run_tp2_spec.py`; instruções, modelo de manifesto e limitações estão
+em [`tp2/spec/README.md`](../spec/README.md). Ele executa pares LRU e
+Treasure-LRU, preserva hashes e estatísticas brutas e chama o analisador
+`analyze_tp2_runs.py`. O modelo de manifesto contém placeholders e requer
+substituição por argumentos e entradas válidos obtidos com acesso autorizado.
 
-python3 tp2/gem5/analyze_tp2_runs.py \
-  --runs-json /path/to/results/tp2-full/runs.json \
-  --output-dir /path/to/results/tp2-analysis
-```
-
-O analisador produz `summary.json`, `results.csv` e `results.md` a partir de
-arquivos `stats.txt` reais do gem5. Não são inventados resultados quando faltam
-estatísticas ou pares de políticas. Consulte também
-`tp2/documentacao/TP2_CHECKLIST.md`.
+Esse runner ainda não foi usado com a suíte real: preparação das cargas,
+execução gem5 e análise de resultados SPEC permanecem pendentes. Não trate os
+testes locais do runner como evidência de medições SPEC concluídas. Consulte
+também `tp2/documentacao/TP2_CHECKLIST.md`.
 
 O script de matriz executa pares em modo SE com dois núcleos, L1 privadas,
 L2 compartilhada de 2 MiB, `O3CPU` e linhas de 64 bytes. Os núcleos 0 e 1

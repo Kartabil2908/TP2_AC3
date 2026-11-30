@@ -45,7 +45,7 @@ A coleta aceita também preserva os domínios através de aliases, por exemplo `
 
 ## O que ainda falta
 
-1. **SPEC CPU 2017:** obter acesso autorizado, preparar mcf/gcc/perlbench e validar argumentos, entradas e janelas. Ficou para a próxima etapa por solicitação do grupo. O script de execução genérico é um esboço e ainda precisa ser validado com essas aplicações reais.
+1. **SPEC CPU 2017:** obter acesso autorizado e preparar mcf/gcc/perlbench com argumentos e entradas válidos. Foi implementado um runner pareado dedicado, com janelas O3 fixas, hashes e isolamento dos arquivos de entrada em `tp2/gem5/run_tp2_spec.py`; ele ainda não foi executado porque esta branch não contém binaries nem entradas licenciadas. A execução e validação com a instalação real continuam pendentes.
 2. **Buffer funcional:** implementar fornecimento de dados, coerência e latência do buffer, ou confirmar com o professor o recorte de instrumentação. O protótipo atual registra identificadores de blocos e contadores, preservando o comportamento efetivo do LRU.
 3. **Representatividade das amostras:** as janelas atuais são curtas e correspondem a fases específicas. Ampliar ou selecionar outras janelas antes de generalizar para aplicações completas; documentar qualquer mudança de escopo em relação à proposta.
 4. **Artigo final:** integrar a metodologia e os resultados realmente executados, com as limitações acima. As medições iguais entre as políticas não estimam custo adicional nulo de uma defesa completa.

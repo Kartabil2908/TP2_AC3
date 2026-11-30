@@ -40,7 +40,8 @@ Atualizado em 29/11/2026. Os itens concluídos são sustentados pelos arquivos d
 
 - [ ] Obter acesso autorizado ao SPEC CPU 2017.
 - [ ] Preparar e validar mcf, gcc e perlbench com suas entradas reais.
-- [ ] Executar e analisar os pares SPEC; o script de execução genérico ainda é um esboço.
+- [x] Implementar runner SPEC pareado, com manifesto validado, hashes, isolamento dos arquivos de entrada, janela O3 fixa e análise automática.
+- [ ] Executar e analisar os pares SPEC com os binaries e entradas licenciados; o runner ainda não foi validado em uma instalação real do SPEC.
 - [ ] Implementar dados, coerência e latência do buffer ou confirmar o recorte de instrumentação com o professor.
 - [ ] Integrar os resultados ao artigo, com as variantes, as janelas e as limitações declaradas.
 
