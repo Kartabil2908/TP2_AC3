@@ -14,7 +14,7 @@ tp1/                        Trabalho Prático 1
   resultados/               Evidências históricas da PoC
   tests/                    Testes isolados do buffer
 tp2/                        Trabalho Prático 2
-  documentos/               Proposta AC3___TP2.pdf
+  documentos/               Proposta AC3___TP2.pdf e banner do TP2
   gem5/                     Integração ClassicCache, scripts de execução e análise
   treasurecache_ruby/       Implementação funcional TreasureCache em Ruby (MESI_Two_Level)
   benchmarks/               Testes de matriz e colisão física
@@ -43,6 +43,7 @@ O TP2 contém a preparação experimental no gem5 para comparar LRU e
 Treasure-LRU com O3CPU, caches privadas L1, LLC L2 compartilhada e modo SE.
 
 - [Proposta do TP2](<./tp2/documentos/AC3___TP2.pdf>)
+- [Banner do TP2](<./tp2/documentos/Banner TP2.pdf>)
 - [Instruções e estado do gem5](<./tp2/gem5/README.md>)
 - [Alterações de integração do gem5](<./tp2/gem5/apply_gem5_overlay.py>)
 - [Reprodução dos microbenchmarks](<./tp2/gem5/reproduce_microbenchmarks.sh>)

@@ -3,6 +3,7 @@
 Esta seção contém a proposta, o microbenchmark, o conjunto de alterações de integração e os scripts de execução do TP2.
 
 - [Proposta](<./documentos/AC3___TP2.pdf>)
+- [Banner](<./documentos/Banner TP2.pdf>)
 - [Microbenchmark](<./benchmarks/matrix_stride.c>)
 - [Ambiente gem5 ClassicCache](<./gem5/README.md>)
 - [Demonstração funcional em Ruby](<./treasurecache_ruby/README.md>)
